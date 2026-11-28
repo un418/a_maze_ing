@@ -48,21 +48,6 @@ class AsciiMazeRender:
         # TODO (#10) Maybe a second renderer can do the job, check later
         self.maze = maze
 
-    def print_metadata(self) -> None:
-        """Print the grid flags: B (border), L (logo), 0 (plain), E (error)."""
-        for row in self.maze.grid:
-            for cell in row:
-                match cell:
-                    case Cell(border=True):
-                        print("B", end="")
-                    case Cell(logo=True):
-                        print("L", end="")
-                    case Cell(border=False):
-                        print("0", end="")
-                    case _:
-                        print("E", end="")
-            print()
-
     def frame(self,
               mode: RenderMode = "default",
               cursor: Cell | None = None
