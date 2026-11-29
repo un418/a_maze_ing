@@ -65,4 +65,4 @@ clean:
 
 fclean: clean
 	@echo "### Build artifacts ###"
-	@rm -fv $(PACKAGE)-*
+	@rm -fv $(PACKAGE)-*.whl
