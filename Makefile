@@ -7,7 +7,7 @@ MYPY_FLAGS  := --warn-return-any --warn-unused-ignores --ignore-missing-imports 
                --disallow-untyped-defs --check-untyped-defs
 PACKAGE     := mazegen
 # Output file to analyze, read from OUTPUT_FILE in $(CONFIG)
-OUTPUT      = $(shell sed -n 's/^OUTPUT_FILE=//p' $(CONFIG))
+OUTPUT      = $(strip $(shell sed -n 's/^[[:space:]]*OUTPUT_FILE[[:space:]]*=//p' $(CONFIG)))
 
 install:
 	poetry install
