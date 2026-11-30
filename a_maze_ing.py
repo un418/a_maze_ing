@@ -31,9 +31,9 @@ if __name__ == "__main__":
         except (ValueError, ValidationError, OSError, ImporterError) as e:
             print(f"Config error: {e}", file=sys.stderr)
             sys.exit(42)
-        # Cursor hidden during animations
-        hide_term_cursor()
         try:
+            # Cursor hidden during animations
+            hide_term_cursor()
             # Generating a maze Block
             try:
                 maze, render, status_lines = maze_generation(val_data)
