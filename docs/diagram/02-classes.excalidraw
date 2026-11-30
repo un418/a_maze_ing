@@ -729,7 +729,7 @@
       "x": 500,
       "y": 136,
       "width": 320,
-      "height": 144.0,
+      "height": 104,
       "angle": 0,
       "strokeColor": "#4a9eed",
       "backgroundColor": "#ffffff",
@@ -783,7 +783,7 @@
       "x": 525.6,
       "y": 148.0,
       "width": 268.8,
-      "height": 120.0,
+      "height": 80.0,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -803,8 +803,8 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "width, height: int\nx_max, y_max: int\nentry, exit: tuple[int, int]\ngrid: list[list[Cell]]\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\npregen()",
-      "originalText": "width, height: int\nx_max, y_max: int\nentry, exit: tuple[int, int]\ngrid: list[list[Cell]]\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\npregen()",
+      "text": "width, height: int\nx_max, y_max: int\nentry, exit: tuple[int, int]\ngrid: list[list[Cell]]",
+      "originalText": "width, height: int\nx_max, y_max: int\nentry, exit: tuple[int, int]\ngrid: list[list[Cell]]",
       "fontSize": 16,
       "fontFamily": 5,
       "textAlign": "center",
@@ -893,7 +893,7 @@
       "x": 500,
       "y": 376,
       "width": 320,
-      "height": 124.0,
+      "height": 104,
       "angle": 0,
       "strokeColor": "#4a9eed",
       "backgroundColor": "#ffffff",
@@ -930,8 +930,8 @@
       "type": "text",
       "x": 549.6,
       "y": 388.0,
-      "width": 220.79999999999998,
-      "height": 100.0,
+      "width": 220.8,
+      "height": 80.0,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -951,8 +951,8 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "x, y: int\nborder: bool\nlogo: bool\nwall: int (4-bit mask)\nstate: CellState | None",
-      "originalText": "x, y: int\nborder: bool\nlogo: bool\nwall: int (4-bit mask)\nstate: CellState | None",
+      "text": "x, y: int\nlogo: bool\nwall: int (4-bit mask)\nstate: CellState | None",
+      "originalText": "x, y: int\nlogo: bool\nwall: int (4-bit mask)\nstate: CellState | None",
       "fontSize": 16,
       "fontFamily": 5,
       "textAlign": "center",
@@ -1041,7 +1041,7 @@
       "x": 900,
       "y": 136,
       "width": 350,
-      "height": 164.0,
+      "height": 124,
       "angle": 0,
       "strokeColor": "#22c55e",
       "backgroundColor": "#ffffff",
@@ -1072,10 +1072,10 @@
     {
       "id": "rend_b_t",
       "type": "text",
-      "x": 940.6,
+      "x": 950.2,
       "y": 148.0,
-      "width": 268.8,
-      "height": 140.0,
+      "width": 249.6,
+      "height": 100.0,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -1095,8 +1095,8 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "maze: Maze\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nattach(maze)\nprint_metadata()\nframe(mode, cursor) -> str\nclear() \u00b7 flush(frame)\ndisable/enable_term_cursor()",
-      "originalText": "maze: Maze\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nattach(maze)\nprint_metadata()\nframe(mode, cursor) -> str\nclear() \u00b7 flush(frame)\ndisable/enable_term_cursor()",
+      "text": "maze: Maze\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nattach(maze)\nframe(mode, cursor) -> str\nflush(frame)",
+      "originalText": "maze: Maze\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nattach(maze)\nframe(mode, cursor) -> str\nflush(frame)",
       "fontSize": 16,
       "fontFamily": 5,
       "textAlign": "center",
@@ -1987,7 +1987,7 @@
       "type": "text",
       "x": 32,
       "y": 920,
-      "width": 43.199999999999996,
+      "width": 129.6,
       "height": 22.5,
       "angle": 0,
       "strokeColor": "#087f5b",
@@ -2008,8 +2008,8 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "core",
-      "originalText": "core",
+      "text": "mazegen.core",
+      "originalText": "mazegen.core",
       "fontSize": 18,
       "fontFamily": 5,
       "textAlign": "left",
@@ -2716,7 +2716,7 @@
       "x": 420,
       "y": 400,
       "width": 80,
-      "height": 180,
+      "height": 200,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -2748,7 +2748,7 @@
         ],
         [
           80,
-          -180
+          -200
         ]
       ],
       "lastCommittedPoint": null,
@@ -2806,9 +2806,9 @@
       "id": "r3",
       "type": "arrow",
       "x": 420,
-      "y": 740.0,
+      "y": 740,
       "width": 80,
-      "height": 480.0,
+      "height": 512,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -2836,11 +2836,11 @@
       "points": [
         [
           0,
-          0.0
+          0
         ],
         [
           80,
-          -480.0
+          -512
         ]
       ],
       "lastCommittedPoint": null,
@@ -2990,9 +2990,9 @@
       "id": "r5",
       "type": "arrow",
       "x": 900,
-      "y": 362.0,
+      "y": 362,
       "width": 80,
-      "height": 112.0,
+      "height": 142,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -3020,11 +3020,11 @@
       "points": [
         [
           0,
-          0.0
+          0
         ],
         [
           -80,
-          -112.0
+          -142
         ]
       ],
       "lastCommittedPoint": null,
@@ -3182,9 +3182,9 @@
       "id": "r7",
       "type": "arrow",
       "x": 1330,
-      "y": 462.0,
+      "y": 462,
       "width": 550,
-      "height": 186.0,
+      "height": 222,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -3212,23 +3212,23 @@
       "points": [
         [
           0,
-          0.0
+          0
         ],
         [
           -40,
-          0.0
+          0
         ],
         [
           -40,
-          -146.0
+          -132
         ],
         [
           -550,
-          -146.0
+          -132
         ],
         [
           -550,
-          -186.0
+          -222
         ]
       ],
       "lastCommittedPoint": null,
@@ -3286,9 +3286,9 @@
       "id": "r8",
       "type": "arrow",
       "x": 640,
-      "y": 276,
+      "y": 240,
       "width": 0,
-      "height": 64,
+      "height": 100,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -3320,7 +3320,7 @@
         ],
         [
           0,
-          64
+          100
         ]
       ],
       "lastCommittedPoint": null,
@@ -3378,9 +3378,9 @@
       "id": "r9",
       "type": "arrow",
       "x": 660,
-      "y": 496,
+      "y": 480,
       "width": 0,
-      "height": 459,
+      "height": 475,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -3412,7 +3412,7 @@
         ],
         [
           0,
-          459
+          475
         ]
       ],
       "lastCommittedPoint": null,
@@ -3470,8 +3470,8 @@
       "id": "leg",
       "type": "text",
       "x": 20,
-      "y": 1150,
-      "width": 1402.8,
+      "y": 1170,
+      "width": 1663.2,
       "height": 17.5,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -3492,13 +3492,189 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "Colours = package:  blue maze_generator \u00b7 purple maze_solver \u00b7 green maze_render \u00b7 cyan output_file \u00b7 orange config_parser \u00b7 pink maze_app \u00b7 teal core \u00b7 red exceptions",
-      "originalText": "Colours = package:  blue maze_generator \u00b7 purple maze_solver \u00b7 green maze_render \u00b7 cyan output_file \u00b7 orange config_parser \u00b7 pink maze_app \u00b7 teal core \u00b7 red exceptions",
+      "text": "Colours = package:  blue mazegen.generator \u00b7 purple mazegen.solver \u00b7 teal mazegen.core \u00b7 indigo mazegen \u00b7 green maze_render \u00b7 cyan output_file \u00b7 orange config_parser \u00b7 pink maze_app \u00b7 red exceptions",
+      "originalText": "Colours = package:  blue mazegen.generator \u00b7 purple mazegen.solver \u00b7 teal mazegen.core \u00b7 indigo mazegen \u00b7 green maze_render \u00b7 cyan output_file \u00b7 orange config_parser \u00b7 pink maze_app \u00b7 red exceptions",
       "fontSize": 14,
       "fontFamily": 5,
       "textAlign": "left",
       "verticalAlign": "top",
       "containerId": null,
+      "lineHeight": 1.25,
+      "autoResize": true
+    },
+    {
+      "id": "termnote",
+      "type": "text",
+      "x": 920,
+      "y": 267,
+      "width": 294.0,
+      "height": 52.5,
+      "angle": 0,
+      "strokeColor": "#495057",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1560746367,
+      "version": 1,
+      "versionNonce": 1802848266,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "terminal helpers are functions\n(_terminal.py): clear_term \u00b7\nhide_term_cursor \u00b7 show_term_cursor",
+      "originalText": "terminal helpers are functions\n(_terminal.py): clear_term \u00b7\nhide_term_cursor \u00b7 show_term_cursor",
+      "fontSize": 14,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.25,
+      "autoResize": true
+    },
+    {
+      "id": "mg_h",
+      "type": "rectangle",
+      "x": 1330,
+      "y": 900,
+      "width": 350,
+      "height": 36,
+      "angle": 0,
+      "strokeColor": "#4c6ef5",
+      "backgroundColor": "#bac8ff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1541047702,
+      "version": 1,
+      "versionNonce": 562661880,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "mg_h_t"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "mg_b",
+      "type": "rectangle",
+      "x": 1330,
+      "y": 936,
+      "width": 350,
+      "height": 204,
+      "angle": 0,
+      "strokeColor": "#4c6ef5",
+      "backgroundColor": "#ffffff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 990866568,
+      "version": 1,
+      "versionNonce": 1312057756,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "mg_b_t"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "mg_h_t",
+      "type": "text",
+      "x": 1434.8,
+      "y": 906.75,
+      "width": 140.4,
+      "height": 22.5,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 291202984,
+      "version": 1,
+      "versionNonce": 469753994,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "MazeGenerator",
+      "originalText": "MazeGenerator",
+      "fontSize": 18,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "mg_h",
+      "lineHeight": 1.25,
+      "autoResize": true
+    },
+    {
+      "id": "mg_b_t",
+      "type": "text",
+      "x": 1370.6,
+      "y": 958.0,
+      "width": 268.8,
+      "height": 160.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 483189374,
+      "version": 1,
+      "versionNonce": 1950482670,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "width, height: int\nentry, exit: tuple[int, int]\ngrid: list[list[Cell]]\nsolution: list[tuple]\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n__init__(): Maze, Logo,\nMazeGenDFS, Braider if not\nperfect, then BFSsolver",
+      "originalText": "width, height: int\nentry, exit: tuple[int, int]\ngrid: list[list[Cell]]\nsolution: list[tuple]\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n__init__(): Maze, Logo,\nMazeGenDFS, Braider if not\nperfect, then BFSsolver",
+      "fontSize": 16,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "mg_b",
       "lineHeight": 1.25,
       "autoResize": true
     }

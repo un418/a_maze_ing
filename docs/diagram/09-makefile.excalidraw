@@ -328,6 +328,10 @@
         {
           "type": "arrow",
           "id": "r2"
+        },
+        {
+          "type": "arrow",
+          "id": "r3"
         }
       ],
       "updated": 1,
@@ -576,10 +580,10 @@
     {
       "id": "test",
       "type": "rectangle",
-      "x": 660,
-      "y": 150,
-      "width": 200,
-      "height": 60,
+      "x": 620,
+      "y": 310,
+      "width": 260,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#868e96",
       "backgroundColor": "#f1f3f5",
@@ -604,7 +608,7 @@
         },
         {
           "type": "arrow",
-          "id": "t1"
+          "id": "r3"
         }
       ],
       "updated": 1,
@@ -614,10 +618,10 @@
     {
       "id": "test_t",
       "type": "text",
-      "x": 740.8,
-      "y": 170.0,
-      "width": 38.4,
-      "height": 20.0,
+      "x": 654.0,
+      "y": 325.0,
+      "width": 192.0,
+      "height": 40.0,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -637,8 +641,8 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "test",
-      "originalText": "test",
+      "text": "test\npoetry run pytest -v",
+      "originalText": "test\npoetry run pytest -v",
       "fontSize": 16,
       "fontFamily": 5,
       "textAlign": "center",
@@ -650,8 +654,8 @@
     {
       "id": "tone",
       "type": "rectangle",
-      "x": 600,
-      "y": 300,
+      "x": 640,
+      "y": 145,
       "width": 320,
       "height": 80,
       "angle": 0,
@@ -678,10 +682,6 @@
         },
         {
           "type": "arrow",
-          "id": "t1"
-        },
-        {
-          "type": "arrow",
           "id": "t2"
         }
       ],
@@ -692,8 +692,8 @@
     {
       "id": "tone_t",
       "type": "text",
-      "x": 635.2,
-      "y": 320.0,
+      "x": 675.2,
+      "y": 165.0,
       "width": 249.6,
       "height": 40.0,
       "angle": 0,
@@ -715,8 +715,8 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "test-one\nmaze_analyzer.py $(OUTPUT)",
-      "originalText": "test-one\nmaze_analyzer.py $(OUTPUT)",
+      "text": "analyzer\nmaze_analyzer.py $(OUTPUT)",
+      "originalText": "analyzer\nmaze_analyzer.py $(OUTPUT)",
       "fontSize": 16,
       "fontFamily": 5,
       "textAlign": "center",
@@ -726,104 +726,12 @@
       "autoResize": true
     },
     {
-      "id": "t1",
-      "type": "arrow",
-      "x": 760,
-      "y": 210,
-      "width": 0,
-      "height": 90,
-      "angle": 0,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "dashed",
-      "roughness": 1,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": null,
-      "seed": 929989513,
-      "version": 1,
-      "versionNonce": 1958517497,
-      "isDeleted": false,
-      "boundElements": [
-        {
-          "type": "text",
-          "id": "t1_t"
-        }
-      ],
-      "updated": 1,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          90
-        ]
-      ],
-      "lastCommittedPoint": null,
-      "startBinding": {
-        "elementId": "test",
-        "focus": 0,
-        "gap": 4
-      },
-      "endBinding": {
-        "elementId": "tone",
-        "focus": 0,
-        "gap": 4
-      },
-      "startArrowhead": null,
-      "endArrowhead": "arrow",
-      "elbowed": false
-    },
-    {
-      "id": "t1_t",
-      "type": "text",
-      "x": 688.6,
-      "y": 237.5,
-      "width": 142.79999999999998,
-      "height": 35.0,
-      "angle": 0,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": null,
-      "seed": 486750901,
-      "version": 1,
-      "versionNonce": 210405608,
-      "isDeleted": false,
-      "boundElements": [],
-      "updated": 1,
-      "link": null,
-      "locked": false,
-      "text": "\u00d72: perfect, then\nimperfect config",
-      "originalText": "\u00d72: perfect, then\nimperfect config",
-      "fontSize": 14,
-      "fontFamily": 5,
-      "textAlign": "center",
-      "verticalAlign": "middle",
-      "containerId": "t1",
-      "lineHeight": 1.25,
-      "autoResize": true
-    },
-    {
       "id": "t2",
       "type": "arrow",
-      "x": 600,
-      "y": 330,
-      "width": 115,
-      "height": 130,
+      "x": 640,
+      "y": 185,
+      "width": 155,
+      "height": 0,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -849,8 +757,8 @@
           0
         ],
         [
-          -115,
-          -130
+          -155,
+          0
         ]
       ],
       "lastCommittedPoint": null,
@@ -1596,7 +1504,7 @@
       "type": "rectangle",
       "x": 20,
       "y": 460,
-      "width": 1000,
+      "width": 1330,
       "height": 190,
       "angle": 0,
       "strokeColor": "#1098ad",
@@ -1805,7 +1713,7 @@
       "type": "rectangle",
       "x": 780,
       "y": 520,
-      "width": 220,
+      "width": 260,
       "height": 70,
       "angle": 0,
       "strokeColor": "#868e96",
@@ -1841,9 +1749,9 @@
     {
       "id": "fclean_t",
       "type": "text",
-      "x": 808.4,
+      "x": 804.4,
       "y": 535.0,
-      "width": 163.2,
+      "width": 211.2,
       "height": 40.0,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -1864,8 +1772,8 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "fclean\n+ rm -f mazegen-*",
-      "originalText": "fclean\n+ rm -f mazegen-*",
+      "text": "fclean\n+ rm -fv mazegen-*.whl",
+      "originalText": "fclean\n+ rm -fv mazegen-*.whl",
       "fontSize": 16,
       "fontFamily": 5,
       "textAlign": "center",
@@ -1958,6 +1866,127 @@
       "textAlign": "left",
       "verticalAlign": "top",
       "containerId": null,
+      "lineHeight": 1.25,
+      "autoResize": true
+    },
+    {
+      "id": "r3",
+      "type": "arrow",
+      "x": 620,
+      "y": 345,
+      "width": 275,
+      "height": 0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1660971165,
+      "version": 1,
+      "versionNonce": 196700127,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -275,
+          0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "test",
+        "focus": 0,
+        "gap": 4
+      },
+      "endBinding": {
+        "elementId": "install",
+        "focus": 0,
+        "gap": 4
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "vclean",
+      "type": "rectangle",
+      "x": 1070,
+      "y": 520,
+      "width": 260,
+      "height": 70,
+      "angle": 0,
+      "strokeColor": "#868e96",
+      "backgroundColor": "#f1f3f5",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1529550123,
+      "version": 1,
+      "versionNonce": 502089836,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "vclean_t"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "vclean_t",
+      "type": "text",
+      "x": 1089.6,
+      "y": 535.0,
+      "width": 220.8,
+      "height": 40.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 809477352,
+      "version": 1,
+      "versionNonce": 881471634,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "vclean\npoetry env remove --all",
+      "originalText": "vclean\npoetry env remove --all",
+      "fontSize": 16,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "vclean",
       "lineHeight": 1.25,
       "autoResize": true
     }

@@ -18,7 +18,7 @@ source plus its `.png` export:
 | File | Shows |
 |---|---|
 | `01-modules` | which package imports which (A → B: A imports B) |
-| `02-classes` | classes, attributes, methods, relations, enums of `core` |
+| `02-classes` | classes, attributes, methods, relations, enums of `mazegen.core` |
 | `03-data-flow` | config → generation → solving → output, step by step |
 | `04-dfs-flowchart` | `MazeGenDFS.gen()` as a flowchart |
 | `05-braiding-flowchart` | `Braider.gen_braiding()` (non-perfect mode) as a flowchart |
@@ -91,9 +91,10 @@ npx --yes @excalidraw/cli@0.2.0 render 01-modules.excalidraw --out 01-modules.pn
 ## Conventions
 
 - **One color per package**, stroke / fill:
-  - `core`: `#0ca678` / `#c3fae8`
-  - `maze_generator`: `#4a9eed` / `#a5d8ff`
-  - `maze_solver`: `#8b5cf6` / `#d0bfff`
+  - `mazegen`: `#4c6ef5` / `#bac8ff`
+  - `mazegen.core`: `#0ca678` / `#c3fae8`
+  - `mazegen.generator`: `#4a9eed` / `#a5d8ff`
+  - `mazegen.solver`: `#8b5cf6` / `#d0bfff`
   - `maze_render`: `#22c55e` / `#b2f2bb`
   - `config_parser`: `#f59e0b` / `#ffd8a8` (light `#fff3bf` for inputs and
     flowchart decisions)
