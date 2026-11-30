@@ -6,10 +6,9 @@ Classes:
 
 from collections.abc import Callable
 from typing import Literal
-import os
 
-from core import Dir, CellState
-from maze_generator import Maze, Cell
+from mazegen.core import Dir, CellState
+from mazegen.generator import Maze, Cell
 
 RenderMode = Literal["default", "bits", "hex"]
 
@@ -26,7 +25,7 @@ _BOX_RENDERERS: dict[RenderMode, Callable[[int, CellState | None], str]] = {
 
 
 class AsciiMazeRender:
-    """Renders a maze in the terminal and handles the screen around it.
+    """Renders a maze in the terminal as ASCII boxes.
 
     Attributes:
         maze: Maze currently rendered.
@@ -48,21 +47,6 @@ class AsciiMazeRender:
         """
         # TODO (#10) Maybe a second renderer can do the job, check later
         self.maze = maze
-
-    def print_metadata(self) -> None:
-        """Print the grid flags: B (border), L (logo), 0 (plain), E (error)."""
-        for row in self.maze.grid:
-            for cell in row:
-                match cell:
-                    case Cell(border=True):
-                        print("B", end="")
-                    case Cell(logo=True):
-                        print("L", end="")
-                    case Cell(border=False):
-                        print("0", end="")
-                    case _:
-                        print("E", end="")
-            print()
 
     def frame(self,
               mode: RenderMode = "default",
@@ -105,10 +89,6 @@ class AsciiMazeRender:
         lines.append(bottom + "+")
         return "\n".join(lines)
 
-    def clear(self) -> None:
-        """Clear the terminal."""
-        os.system('cls' if os.name == 'nt' else 'clear')
-
     def flush(self, frame: str) -> None:
         """Print `frame` from the top-left corner, over the previous one.
 
@@ -116,11 +96,3 @@ class AsciiMazeRender:
             frame: Rendered maze, as returned by `frame()`.
         """
         print("\033[H" + frame)
-
-    def disable_term_cursor(self) -> None:
-        """Hide the terminal cursor during the animation."""
-        print("\033[?25l")
-
-    def enable_term_cursor(self) -> None:
-        """Show the terminal cursor again."""
-        print("\033[?25h")
