@@ -3,12 +3,12 @@
 from pydantic import ValidationError
 
 from config_parser import ConfigData
-from mazegen.generator import Maze
-from mazegen.solver import SolverError
 from maze_render import hide_term_cursor, show_term_cursor
+from mazegen.generator import BraiderError, Maze, MazeLogoError
+from mazegen.solver import SolverError
 from output_file import OutputFile
 
-from ._config_importer import config_importer, ImporterError
+from ._config_importer import ImporterError, config_importer
 from ._maze_gen import maze_generation
 from ._maze_solve import maze_solver
 
@@ -24,4 +24,6 @@ __all__ = [
     "maze_solver",
     "hide_term_cursor",
     "show_term_cursor",
+    "MazeLogoError",
+    "BraiderError",
 ]

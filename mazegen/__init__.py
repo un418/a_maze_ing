@@ -1,7 +1,7 @@
 """A standalone library to generate and solve mazes."""
 
 from ._maze_generator import MazeGenerator
-from .generator import MazeLogoError
+from .generator import BraiderError, MazeLogoError
 from .solver import SolverError
 
-__all__ = ["MazeGenerator", "MazeLogoError", "SolverError"]
+__all__ = ["MazeGenerator", "MazeLogoError", "SolverError", "BraiderError"]

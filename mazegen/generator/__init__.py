@@ -1,6 +1,6 @@
 """Maze grid, cells, logo and generation algorithms."""
 
-from ._braiding import Braider
+from ._braiding import Braider, BraiderError
 from ._cell import Cell
 from ._dfs_generator import MazeGenDFS
 from ._logo import Logo, MazeLogoError
@@ -13,4 +13,5 @@ __all__ = [
     "Logo",
     "Braider",
     "MazeLogoError",
+    "BraiderError",
 ]

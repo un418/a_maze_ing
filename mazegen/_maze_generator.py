@@ -1,6 +1,6 @@
 """Single entry point to generate and solve a maze."""
 
-from mazegen.generator import Maze, Logo, MazeGenDFS, Braider
+from mazegen.generator import Braider, Logo, Maze, MazeGenDFS
 from mazegen.solver import BFSsolver
 
 
@@ -24,7 +24,7 @@ class MazeGenerator:
         entry: tuple[int, int],
         exit: tuple[int, int],
         perfect: bool,
-        seed: int | None = None
+        seed: int | None = None,
     ) -> None:
         """Generate the maze, then solve it.
 
@@ -40,6 +40,8 @@ class MazeGenerator:
 
         Raises:
             MazeLogoError: If the width or the height is below 8.
+            Or if Entry/Exit coordinates in logo coordinates
+            BraiderError: If braider could not make at least 2 loops.
             SolverError: If no path leads to the exit, for example when
                 the entry or the exit is on a cell of the "42" logo.
         """

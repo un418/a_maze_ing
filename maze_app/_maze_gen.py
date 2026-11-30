@@ -2,8 +2,8 @@ from time import sleep
 from typing import Generator
 
 from config_parser import ConfigData
-from mazegen.generator import Braider, Logo, Maze, Cell, MazeGenDFS
 from maze_render import AsciiMazeRender, clear_term
+from mazegen.generator import Braider, Cell, Logo, Maze, MazeGenDFS
 
 
 def maze_generation(
@@ -22,13 +22,18 @@ def maze_generation(
 
     Raises:
         MazeLogoError: If the maze is too small for the 42 logo.
+        or if Entry/Exit coordinates are in logo coordinates
     """
+    status_lines: list[str] = []
     # Creates grid with every wall closed
     maze = Maze(val_data.WIDTH, val_data.HEIGHT, val_data.ENTRY, val_data.EXIT)
     # Object that holds perfect maze generation
     mazegen = MazeGenDFS(maze, val_data.SEED)
     # Assigning logo cells
     logo_coordset = Logo(maze).gen_coordset()
+    # Too small for logo message:
+    if not logo_coordset:
+        status_lines.append("Skipped logo generation. Maze too small.")
     # Importing logo coordinates into the generation object
     mazegen.import_logoset(logo_coordset)
     # renderer object
@@ -41,7 +46,7 @@ def maze_generation(
         braider = Braider(mazegen.maze)
         braider.gen_braiding()
         render.flush(render.frame())
-    status_lines: list[str] = [f"Maze generated in {op_count} ops"]
+    status_lines.append(f"Maze generated in {op_count} ops")
     if not val_data.PERFECT:
         status_lines.append("Added Braiding! non-Perfect maze created :)")
     # Printing status_lines
