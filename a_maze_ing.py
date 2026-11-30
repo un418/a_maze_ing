@@ -18,10 +18,12 @@ from maze_app import (
     OutputFile,
     SolverError,
     ValidationError,
+    clear_term,
     config_importer,
     hide_term_cursor,
     maze_generation,
     maze_solver,
+    show_menu,
     show_term_cursor,
 )
 
@@ -57,5 +59,23 @@ if __name__ == "__main__":
         except (ValueError, OSError) as e:
             print(f"Output file generation error: {e}", file=sys.stderr)
             sys.exit(42)
+        # Menu after full maze workflow
+        try:
+            render.attach(maze)
+            show_solution = False
+            while True:
+                clear_term()
+                render.flush(render.frame(show_solution, solution))
+                choice = show_menu()
+
+                if choice == "2":
+                    show_solution = not show_solution
+                if choice == "3":
+                    render.advance_color_theme()
+                if choice == "4":
+                    break
+        except Exception as e:
+            print(e)
+
     except (KeyboardInterrupt, EOFError):
         print("\n Program interrupted by user...")
