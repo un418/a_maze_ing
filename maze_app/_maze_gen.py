@@ -40,16 +40,14 @@ def maze_generation(
     render = AsciiMazeRender(maze)
     # Starting on a clean screen, then drawing each generator step
     clear_term()
-    op_count: int = animate_generation(render, mazegen.gen())
+    animate_generation(render, mazegen.gen())
     # modding perfect maze to generate non-Perfect
     if not val_data.PERFECT:
         braider = Braider(mazegen.maze)
         braider.gen_braiding()
         render.flush(render.frame())
-    status_lines.append(f"Maze generated in {op_count} ops")
     if not val_data.PERFECT:
         status_lines.append("Added Braiding! non-Perfect maze created :)")
-    # Printing status_lines
     return mazegen.maze, render, status_lines
 
 
