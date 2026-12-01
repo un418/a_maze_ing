@@ -12,17 +12,29 @@ from mazegen.generator import Cell, Maze
 
 RenderMode = Literal["default", "bits", "hex"]
 
+
+def _render_default_box(wall: int, state: CellState | None) -> str:
+    """Render a cell body in the default mode.
+
+    Args:
+        wall: Wall mask of the cell.
+        state: Solver state of the cell, if any.
+
+    Returns:
+        A 3-character string for the cell body.
+    """
+    if state is CellState.DEAD_END:
+        return "▒▒▒"
+    if state is CellState.SOLVER_VISITED:
+        return "▓▓▓"
+    if wall == 0b1111:
+        return "███"
+    return "   "
+
+
 # Cell body renderers: (wall mask, solver state) -> box content
 _BOX_RENDERERS: dict[RenderMode, Callable[[int, CellState | None], str]] = {
-    "default": lambda wall, state: (
-        "▒▒▒"
-        if state is CellState.DEAD_END
-        else "▓▓▓"
-        if state is CellState.SOLVER_VISITED
-        else "███"
-        if wall == 0b1111
-        else "   "
-    ),
+    "default": _render_default_box,
     "bits": lambda wall, state: f" {wall:04b} ",
     "hex": lambda wall, state: f" {wall:X} ",
 }
