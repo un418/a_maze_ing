@@ -37,6 +37,7 @@ class Logo:
 
         Returns:
             Set of (x, y) coordinates the generator must leave closed.
+            Empty if the width or height is below 8: the logo is skipped.
 
         Raises:
             MazeLogoError: If the entry or exit is on a logo cell.
