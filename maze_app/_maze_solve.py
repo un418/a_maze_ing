@@ -28,15 +28,17 @@ def maze_solver(
     """
     # Non perfect step
     if not val_data.PERFECT:
-        solved_path = non_perfect_solver(maze, render)
+        solved_path = non_perfect_solver(
+            maze, render, val_data.ANIMATION_SPEED
+        )
     else:
-        solved_path = perfect_solver(maze, render)
+        solved_path = perfect_solver(maze, render, val_data.ANIMATION_SPEED)
 
     return solved_path
 
 
 def non_perfect_solver(
-    maze: Maze, render: AsciiMazeRender
+    maze: Maze, render: AsciiMazeRender, anim_speed: float
 ) -> list[tuple[int, int]]:
     """
     Find the shortest path with BFS and animate the resulting route.
@@ -44,6 +46,7 @@ def non_perfect_solver(
     Args:
         maze: Generated maze, which may contain loops.
         render: Terminal renderer used to draw the path.
+        anim_speed: Multiplies the pause between frames, 0 skips the pause.
 
     Returns:
         The shortest path as (x, y) coordinates, including both endpoints.
@@ -60,13 +63,13 @@ def non_perfect_solver(
     for x, y in solved_path:
         solver.maze.grid[y][x].state = CellState.SOLVER_VISITED
         render.flush(render.frame(mode="default"))
-        sleep(1 / 60)
+        sleep((1 / 60) * anim_speed)
 
     return solved_path
 
 
 def perfect_solver(
-    maze: Maze, render: AsciiMazeRender
+    maze: Maze, render: AsciiMazeRender, anim_speed: float
 ) -> list[tuple[int, int]]:
     """
     Animate dead-end filling and record the remaining route.
@@ -77,6 +80,7 @@ def perfect_solver(
     Args:
         maze: Generated perfect maze to solve.
         render: Terminal renderer to attach to the solver's working copy.
+        anim_speed: Multiplies the pause between frames, 0 skips the pause.
 
     Returns:
         The path as (x, y) coordinates, including both endpoints.
@@ -91,7 +95,7 @@ def perfect_solver(
             next(solver_iter)
             frame = render.frame(mode="default")
             render.flush(frame)
-            sleep(1 / 750)
+            sleep((1 / 750) * anim_speed)
     except StopIteration:
         pass
 
