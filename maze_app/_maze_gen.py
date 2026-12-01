@@ -3,16 +3,13 @@ from typing import Generator
 
 from config_parser import ConfigData
 from maze_render import AsciiMazeRender, clear_term
-from mazegen.generator import Braider, Cell, Logo, Maze, MazeGenDFS
+from mazegen.generator import Braider, Cell, Maze, MazeGenDFS
 
 
 def maze_generation(
     val_data: ConfigData,
 ) -> tuple[Maze, AsciiMazeRender, list[str]]:
     """Build and animate a maze using the configured generation mode.
-
-    Reserve the 42 logo cells before carving with DFS. Braid the maze
-    after carving if the configuration selects non-perfect mode.
 
     Args:
         val_data: Validated settings for the maze and its generation mode.
@@ -29,27 +26,21 @@ def maze_generation(
     maze = Maze(val_data.WIDTH, val_data.HEIGHT, val_data.ENTRY, val_data.EXIT)
     # Object that holds perfect maze generation
     mazegen = MazeGenDFS(maze, val_data.SEED)
-    # Assigning logo cells
-    logo_coordset = Logo(maze).gen_coordset()
     # Too small for logo message:
-    if not logo_coordset:
+    if not maze.logo_coords:
         status_lines.append("Skipped logo generation. Maze too small.")
-    # Importing logo coordinates into the generation object
-    mazegen.import_logoset(logo_coordset)
     # renderer object
     render = AsciiMazeRender(maze)
     # Starting on a clean screen, then drawing each generator step
     clear_term()
-    op_count: int = animate_generation(render, mazegen.gen())
+    animate_generation(render, mazegen.gen())
     # modding perfect maze to generate non-Perfect
     if not val_data.PERFECT:
         braider = Braider(mazegen.maze)
         braider.gen_braiding()
         render.flush(render.frame())
-    status_lines.append(f"Maze generated in {op_count} ops")
     if not val_data.PERFECT:
         status_lines.append("Added Braiding! non-Perfect maze created :)")
-    # Printing status_lines
     return mazegen.maze, render, status_lines
 
 

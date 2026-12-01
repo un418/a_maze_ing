@@ -24,8 +24,6 @@ def _render_default_box(wall: int, state: CellState | None) -> str:
         Cell text spanning three terminal columns. Solver-visited cells
         include ANSI color codes.
     """
-    if state is CellState.DEAD_END:
-        return "▒▒▒"
     if state is CellState.SOLVER_VISITED:
         return f"{_solved_color}▓▓▓{_end_color}"
     if wall == 0b1111:

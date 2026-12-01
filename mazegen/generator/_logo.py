@@ -1,7 +1,5 @@
 """Logo drawn in the middle of the maze as fully closed cells."""
 
-from ._maze import Maze
-
 
 class MazeLogoError(Exception):
     """Raised if the entry or exit coordinates are on a logo cell."""
@@ -19,18 +17,21 @@ class Logo:
     """Computes which cells form the logo, centred in the maze.
 
     Attributes:
-        maze: Maze the logo is placed in.
+        width: Number of columns of the maze.
+        height: Number of rows of the maze.
         center: (x, y) of the grid's centre cell.
     """
 
-    def __init__(self, maze: Maze) -> None:
-        """Bind the logo to `maze` and compute its centre.
+    def __init__(self, width: int, height: int) -> None:
+        """Compute the logo centre for a `width` x `height` maze.
 
         Args:
-            maze: Maze the logo is placed in.
+            width: Number of columns of the maze.
+            height: Number of rows of the maze.
         """
-        self.maze = maze
-        self.center = (maze.width // 2, maze.height // 2)
+        self.width = width
+        self.height = height
+        self.center = (width // 2, height // 2)
 
     def gen_coordset(self) -> set[tuple[int, int]]:
         """Generate the coordinates of the logo's fully closed cells.
@@ -38,11 +39,8 @@ class Logo:
         Returns:
             Set of (x, y) coordinates the generator must leave closed.
             Empty if the width or height is below 8: the logo is skipped.
-
-        Raises:
-            MazeLogoError: If the entry or exit is on a logo cell.
         """
-        if self.maze.width < 8 or self.maze.height < 8:
+        if self.width < 8 or self.height < 8:
             return set()  # empty set means the maze is too small.
         logo_coords: list[tuple[int, int]] = []
         scale_factor = 0  # TODO (Bonus) Scaling
@@ -51,7 +49,7 @@ class Logo:
 
         x_center, y_center = self.center
         # Fixes logo blocking exit coordinates in some mazes with width 8
-        if self.maze.width == 8:
+        if self.width == 8:
             x_center = x_center - 1
         # 4 - from top to bottom
         x, y = x_center - size, y_center - size
@@ -84,24 +82,4 @@ class Logo:
             x += 1
             logo_coords.append((x, y))
 
-        if self._check_entry_exit_logo(logo_coords):
-            raise MazeLogoError("Entry or Exit coordinates in logo!")
-
-        for x, y in logo_coords:
-            self.maze.grid[y][x].logo = True  # Adds logo id to logo cells
-
         return set(logo_coords)
-
-    def _check_entry_exit_logo(self, logo_coords: list[tuple[int, int]]) -> bool:
-        """Check whether either maze endpoint overlaps the logo.
-
-        Args:
-            logo_coords: Candidate `(x, y)` coordinates of the logo.
-
-        Returns:
-            True when the entry or exit is among the candidate coordinates.
-        """
-
-        if self.maze.entry in logo_coords or self.maze.exit in logo_coords:
-            return True
-        return False
