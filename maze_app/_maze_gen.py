@@ -73,4 +73,4 @@ def animate_generation(
         except StopIteration as finished:
             return finished.value
         render.flush(render.frame(cursor=cursor))
-        sleep(1 / 150)
+        sleep(1 / 1500)

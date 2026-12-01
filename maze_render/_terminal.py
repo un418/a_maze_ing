@@ -6,6 +6,8 @@ Functions:
     show_term_cursor: Show the terminal cursor again.
 """
 
+from mazegen.generator._cell import Cell
+
 
 def clear_term() -> None:
     """Clear the terminal."""
@@ -23,3 +25,16 @@ def hide_term_cursor() -> None:
 def show_term_cursor() -> None:
     """Show the terminal cursor again."""
     print("\033[?25h")
+
+
+def show_menu() -> str:
+    """Show app menu"""
+
+    print("=== A-MAZE-ING ===")
+    print("1. Regenerate maze")
+    print("2. Show / hide shortest path")
+    print("3. Change wall colour")
+    print("4. Quit")
+
+    choice: str = input("Choice (1-4): ").strip()
+    return choice
