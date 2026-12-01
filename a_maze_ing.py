@@ -14,6 +14,7 @@ from maze_app import (
     BraiderError,
     ConfigData,
     ImporterError,
+    Maze,
     MazeLogoError,
     OutputFile,
     SolverError,
@@ -26,6 +27,41 @@ from maze_app import (
     show_menu,
     show_term_cursor,
 )
+from maze_render._ascii_render import AsciiMazeRender
+
+
+def gen_solve_export(
+    val_data: ConfigData,
+) -> tuple[Maze, AsciiMazeRender, list[str], list[tuple[int, int]]]:
+    # Cursor hidden during animations
+    hide_term_cursor()
+    # Generating a maze Block
+    try:
+        maze, render, status_lines = maze_generation(val_data)
+    except (MazeLogoError, BraiderError) as e:
+        print(f"Maze Generation Error: {e}", file=sys.stderr)
+        sys.exit(42)
+    finally:
+        # Shown again, even after Ctrl+C or an error
+        show_term_cursor()
+    # Solving the maze
+    try:
+        solution = maze_solver(val_data, maze, render, status_lines)
+    except SolverError as e:
+        print(f"Maze Solving Error: {e}", file=sys.stderr)
+        sys.exit(42)
+    finally:
+        # Shown again, even after Ctrl+C or an error
+        show_term_cursor()
+    # Output file Generation
+    try:
+        OutputFile(maze, val_data.OUTPUT_FILE, solution).constructor()
+    except (ValueError, OSError) as e:
+        print(f"Output file generation error: {e}", file=sys.stderr)
+        sys.exit(42)
+
+    return maze, render, status_lines, solution
+
 
 if __name__ == "__main__":
     try:
@@ -35,30 +71,7 @@ if __name__ == "__main__":
         except (ValueError, ValidationError, OSError, ImporterError) as e:
             print(f"Config error: {e}", file=sys.stderr)
             sys.exit(42)
-        try:
-            # Cursor hidden during animations
-            hide_term_cursor()
-            # Generating a maze Block
-            try:
-                maze, render, status_lines = maze_generation(val_data)
-            except (MazeLogoError, BraiderError) as e:
-                print(f"Maze Generation Error: {e}", file=sys.stderr)
-                sys.exit(42)
-            # Solving the maze
-            try:
-                solution = maze_solver(val_data, maze, render, status_lines)
-            except SolverError as e:
-                print(f"Maze Solving Error: {e}", file=sys.stderr)
-                sys.exit(42)
-        finally:
-            # Shown again, even after Ctrl+C or an error
-            show_term_cursor()
-        # Output file Generation
-        try:
-            OutputFile(maze, val_data.OUTPUT_FILE, solution).constructor()
-        except (ValueError, OSError) as e:
-            print(f"Output file generation error: {e}", file=sys.stderr)
-            sys.exit(42)
+        maze, render, status_lines, solution = gen_solve_export(val_data)
         # Menu after full maze workflow
         try:
             render.attach(maze)
@@ -68,6 +81,10 @@ if __name__ == "__main__":
                 render.flush(render.frame(show_solution, solution))
                 choice = show_menu()
 
+                if choice == "1":
+                    new_val_data = val_data.model_copy(update={"SEED": None})
+                    maze, _, status_lines, solution = gen_solve_export(new_val_data)
+                    render.attach(maze)
                 if choice == "2":
                     show_solution = not show_solution
                 if choice == "3":
