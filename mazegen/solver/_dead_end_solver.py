@@ -9,6 +9,7 @@ from typing import Generator
 
 from mazegen.core import CellState, Dir, OppDir, Step
 from mazegen.generator import Cell, Maze
+from ._bfs import SolverError
 
 
 class DeadEndSolver:
@@ -62,12 +63,12 @@ class DeadEndSolver:
             Name of the open direction ("N", "E", "S" or "W").
 
         Raises:
-            Exception: If the cell has no opening left.
+            SolverError: If the cell has no opening left.
         """
         for step in Step:
             if not cell.wall & Dir[step.name]:
                 return step.name
-        raise Exception(f"Solver opening error: ({cell.x},{cell.y}) is sealed")
+        raise SolverError(f"Solver opening error: ({cell.x},{cell.y}) is sealed")
 
     def fill_cell(self, x: int, y: int) -> Generator[Cell, None, int]:
         """Seal a single dead end and stop, next pass takes its neighbour.
@@ -151,7 +152,7 @@ class DeadEndSolver:
             Name of the only open, unvisited direction.
 
         Raises:
-            Exception: If more than one direction is open.
+            SolverError: If more than one direction is open.
         """
         ret = ""
         counter = 0
@@ -169,5 +170,5 @@ class DeadEndSolver:
             ret = "E"
             counter += 1
         if counter > 1:
-            raise Exception("Solver walk error: should not happen")
+            raise SolverError("Solver walk error: should not happen")
         return ret

@@ -1,31 +1,46 @@
-"""Open walls in a generated maze to reduce dead ends."""
+"""Open passages in a generated maze to reduce dead ends and add loops."""
 
-from mazegen.core import Dir, Step, OppDir
+from mazegen.core import Dir, OppDir, Step
 
 from ._cell import Cell
 from ._maze import Maze
 
 
+class BraiderError(Exception):
+    def __init__(self, message="Couldn't generate a valid non-perfect maze!")
+        self.message = message
+
+    def __str__(self) -> str:
+        return self.message
+
+
 class Braider:
-    """Braid a generated maze by opening extra passages in place.
+    """Braid a generated maze in place with at least two independent loops.
+
+    Start with a connected, acyclic maze so each accepted wall opening adds
+    one independent loop.
 
     Attributes:
-        maze: Generated maze whose walls can be opened.
+        maze: Generated maze to modify during braiding.
     """
 
     def __init__(self, maze: Maze):
-        """Store the maze to braid.
+        """Store the generated maze to braid.
 
         Args:
             maze: Maze to modify after generation.
         """
         self.maze = maze
 
-    def gen_braiding(self):
-        """Make one pass through the maze and try to open its dead ends.
+    def gen_braiding(self) -> None:
+        """Reduce dead ends and create at least two independent loops.
 
-        For each dead end outside the logo, try its closed sides until one
-        opening is accepted or all candidates have been tried.
+        Try the closed sides of each dead end outside the logo until an
+        opening is accepted or all its sides have been tried. If fewer than
+        two loops were added, try closed walls elsewhere in the maze.
+
+        Raises:
+            BraiderError: If fewer than two loops can be created.
         """
         dead_ends: list[int] = [
             14,
@@ -34,6 +49,7 @@ class Braider:
             7,
         ]  # all 3 closed wall combos: 1110/1101/1011/0111
         grid: list[list[Cell]] = self.maze.grid
+        loop_count: int = 0
 
         for row in grid:
             for cell in row:
@@ -41,7 +57,13 @@ class Braider:
                     closed_sides: list[str] = self._closed_detection(cell)
                     for side in closed_sides:
                         if self._valid_open(cell, Dir[side], grid):
+                            loop_count = loop_count + 1
                             break
+
+        if loop_count < 2:
+            loop_count = loop_count + self._add_extra_loops(grid, 2 - loop_count)
+        if loop_count < 2:
+            raise BraiderError
 
     @staticmethod
     def _closed_detection(cell: Cell) -> list[str]:
@@ -51,7 +73,7 @@ class Braider:
             cell: Cell whose wall mask is inspected.
 
         Returns:
-            Names of the cell's closed sides, such as ``N`` and ``E``.
+            Names of the cell's closed sides, such as N and E.
         """
         closed_sides: list = []
 
@@ -61,15 +83,15 @@ class Braider:
 
         return closed_sides
 
-    def _valid_open(self, curr_cell: Cell, side: Dir, grid: list[list[Cell]]) -> bool:
-        """Try to open a shared wall and keep it if the opening is valid.
+    def _valid_open(self, curr_cell: Cell, side: Dir) -> bool:
+        """Try to open a closed wall from a non-logo cell.
 
-        Restore both wall masks if the resulting grid has an open 3x3 square.
+        Reject moves outside the grid or into the logo. Restore both wall
+        masks if the opening creates a fully open 3x3 square.
 
         Args:
             curr_cell: Cell on the starting side of the wall.
             side: Direction of the closed wall to try.
-            grid: Maze grid indexed by row and column.
 
         Returns:
             True if the opening was kept, or False if it was rejected.
@@ -77,6 +99,7 @@ class Braider:
         offset_x, offset_y = Step[side.name].value
         neighbor_y = curr_cell.y + offset_y
         neighbor_x = curr_cell.x + offset_x
+        grid: list[list[Cell]] = self.maze.grid
         if not (
             0 <= neighbor_y < self.maze.height and 0 <= neighbor_x < self.maze.width
         ):  # In case the neighbour is outside the maze!
@@ -94,7 +117,7 @@ class Braider:
             return False
         return True
 
-    def _3x3_scan(self, grid: list[list[Cell]]):
+    def _3x3_scan(self):
         """Detect any 3x3 square with all 12 internal walls open.
 
         Args:
@@ -103,6 +126,7 @@ class Braider:
         Returns:
             True if a fully open square exists, or False otherwise.
         """
+        ggrid: list[list[Cell]] = self.maze.grid
         for top in range(self.maze.height - 2):
             for left in range(self.maze.width - 2):
                 open_walls = 0
@@ -120,3 +144,30 @@ class Braider:
                     return True
 
         return False
+
+    def _add_extra_loops(self, needed: int) -> int:
+        """Try to add the remaining loops after the dead-end pass.
+
+        Scan the closed sides of all non-logo cells, stopping when enough
+        openings have been kept or no candidates remain.
+
+        Args:
+            grid: Maze grid to modify in place, indexed by row and column.
+            needed: Positive number of additional loops to add.
+
+        Returns:
+            Number of openings kept, up to `needed`.
+        """
+        grid: list[list[Cell]] = self.maze.grid
+        added: int = 0
+        for row in grid:
+            for cell in row:
+                if not cell.logo:
+                    closed_sides: list[str] = self._closed_detection(cell)
+                    for side in closed_sides:
+                        if self._valid_open(cell, Dir[side], grid):
+                            added = added + 1
+                            if added == needed:
+                                return added
+
+        return added

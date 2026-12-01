@@ -11,15 +11,17 @@ the output file for the maze and its solution.
 import sys
 
 from maze_app import (
+    BraiderError,
     ConfigData,
     ImporterError,
-    SolverError,
+    MazeLogoError,
     OutputFile,
+    SolverError,
     ValidationError,
     config_importer,
+    hide_term_cursor,
     maze_generation,
     maze_solver,
-    hide_term_cursor,
     show_term_cursor,
 )
 
@@ -37,13 +39,13 @@ if __name__ == "__main__":
             # Generating a maze Block
             try:
                 maze, render, status_lines = maze_generation(val_data)
-            except Exception as e:  # PLACEHOLDER
+            except (MazeLogoError, BraiderError) as e:
                 print(f"Maze Generation Error: {e}", file=sys.stderr)
                 sys.exit(42)
             # Solving the maze
             try:
                 solution = maze_solver(val_data, maze, render, status_lines)
-            except (Exception, SolverError) as e:  # PLACEHOLDER
+            except SolverError as e:
                 print(f"Maze Solving Error: {e}", file=sys.stderr)
                 sys.exit(42)
         finally:

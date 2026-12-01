@@ -1,3 +1,4 @@
+import random
 import subprocess
 import sys
 
@@ -117,6 +118,9 @@ class MazeChecks:
         check_analyzer_verdict(config.OUTPUT_FILE, verdict)
 
 
+# apinho-a tests
+
+
 class TestPerfect(MazeChecks):
     """Perfect maze."""
 
@@ -133,3 +137,43 @@ class TestDefaultConfig(MazeChecks):
     """The config.txt of the repo, which can be edited."""
 
     CONFIG = "config.txt"
+
+
+def valid_coords_gen(max_width: int, max_height: int) -> list[tuple[int, int]]:
+
+    valid_coords: list[tuple[int, int]] = []
+    for width in range(max_width):
+        for height in range(max_height):
+            valid_coords.append((width, height))
+    return valid_coords
+
+
+def check_maze_output(maze: MazeGenerator) -> None:
+
+    assert maze.solution
+    assert maze.solution[0] == maze.entry
+    assert maze.solution[-1] == maze.exit
+
+    for row in maze.grid:
+        for cell in row:
+            assert not cell.logo
+
+
+def test_small_mazes() -> None:
+
+    max_width: int = 7  # max size for a maze with no logo
+    max_height: int = 7
+
+    for perfect_bool in (True, False):
+        for seed in range(10):
+            # min 3, because a non perfect 2x2 cant exist with at leats 2 loops
+            for width in range(3, max_width + 1):
+                for height in range(3, max_height + 1):
+                    valid_coords: list[tuple[int, int]] = valid_coords_gen(
+                        width, height
+                    )
+                    entry, _exit = random.sample(valid_coords, 2)
+                    maze = MazeGenerator(
+                        width, height, entry, _exit, perfect_bool, seed
+                    )
+                    check_maze_output(maze)
