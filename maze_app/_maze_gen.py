@@ -58,7 +58,7 @@ def maze_generation(
 def animate_generation(
     render: AsciiMazeRender,
     maze_generator: Generator[Cell, None, int],
-    delay_factor: float,
+    anim_speed: float,
 ) -> int:
     """Draw each step of DFS maze generation in the terminal.
 
@@ -66,7 +66,7 @@ def animate_generation(
         render: Renderer attached to the maze being carved.
         maze_generator: Iterator that yields the current cell and returns
             the operation count when carving finishes.
-        delay_factor: Multiplies the pause between frames, 0 skips the pause.
+        anim_speed: Multiplies the pause between frames, 0 skips the pause.
 
     Returns:
         The number of DFS operations, including moves and backtracks.
@@ -77,4 +77,4 @@ def animate_generation(
         except StopIteration as finished:
             return finished.value
         render.flush(render.frame(cursor=cursor))
-        sleep((1 / 1500) * delay_factor)
+        sleep((1 / 1500) * anim_speed)
