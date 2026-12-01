@@ -35,21 +35,19 @@ def gen_solve_export(
 ) -> tuple[Maze, AsciiMazeRender, list[str], list[tuple[int, int]]]:
     # Cursor hidden during animations
     hide_term_cursor()
-    # Generating a maze Block
     try:
-        maze, render, status_lines = maze_generation(val_data)
-    except (MazeLogoError, BraiderError) as e:
-        print(f"Maze Generation Error: {e}", file=sys.stderr)
-        sys.exit(42)
-    finally:
-        # Shown again, even after Ctrl+C or an error
-        show_term_cursor()
-    # Solving the maze
-    try:
-        solution = maze_solver(val_data, maze, render, status_lines)
-    except SolverError as e:
-        print(f"Maze Solving Error: {e}", file=sys.stderr)
-        sys.exit(42)
+        # Generating a maze Block
+        try:
+            maze, render, status_lines = maze_generation(val_data)
+        except (MazeLogoError, BraiderError) as e:
+            print(f"Maze Generation Error: {e}", file=sys.stderr)
+            sys.exit(42)
+        # Solving the maze
+        try:
+            solution = maze_solver(val_data, maze, render, status_lines)
+        except SolverError as e:
+            print(f"Maze Solving Error: {e}", file=sys.stderr)
+            sys.exit(42)
     finally:
         # Shown again, even after Ctrl+C or an error
         show_term_cursor()
