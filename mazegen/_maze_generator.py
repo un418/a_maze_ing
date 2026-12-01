@@ -1,6 +1,6 @@
 """Single entry point to generate and solve a maze."""
 
-from mazegen.generator import Braider, Logo, Maze, MazeGenDFS
+from mazegen.generator import Braider, Maze, MazeGenDFS
 from mazegen.solver import BFSsolver
 
 
@@ -52,12 +52,7 @@ class MazeGenerator:
         self.exit = exit
 
         # generation
-        maze_gen = MazeGenDFS(_maze, seed)
-        maze_gen.import_logoset(Logo(_maze).gen_coordset())
-        gen = maze_gen.gen()
-        # TODO: The logic here is too heavy need to simplify
-        # create MazeGenDFS -> import logoset -> create the generator ...
-        for _ in gen:
+        for _ in MazeGenDFS(_maze, seed).gen():
             pass
         if not perfect:
             Braider(_maze).gen_braiding()
