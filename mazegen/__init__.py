@@ -1,6 +1,6 @@
 """A standalone library to generate and solve mazes."""
 
-from ._maze_generator import Maze, MazeGenerator
+from ._maze_generator import MazeGenerator
 from .generator import BraiderError, MazeLogoError
 from .solver import SolverError
 
