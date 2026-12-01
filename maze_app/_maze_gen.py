@@ -3,16 +3,13 @@ from typing import Generator
 
 from config_parser import ConfigData
 from maze_render import AsciiMazeRender, clear_term
-from mazegen.generator import Braider, Cell, Logo, Maze, MazeGenDFS
+from mazegen.generator import Braider, Cell, Maze, MazeGenDFS
 
 
 def maze_generation(
     val_data: ConfigData,
 ) -> tuple[Maze, AsciiMazeRender, list[str]]:
     """Build and animate a maze using the configured generation mode.
-
-    Reserve the 42 logo cells before carving with DFS. Braid the maze
-    after carving if the configuration selects non-perfect mode.
 
     Args:
         val_data: Validated settings for the maze and its generation mode.
@@ -29,13 +26,9 @@ def maze_generation(
     maze = Maze(val_data.WIDTH, val_data.HEIGHT, val_data.ENTRY, val_data.EXIT)
     # Object that holds perfect maze generation
     mazegen = MazeGenDFS(maze, val_data.SEED)
-    # Assigning logo cells
-    logo_coordset = Logo(maze).gen_coordset()
     # Too small for logo message:
-    if not logo_coordset:
+    if not maze.logo_coords:
         status_lines.append("Skipped logo generation. Maze too small.")
-    # Importing logo coordinates into the generation object
-    mazegen.import_logoset(logo_coordset)
     # renderer object
     render = AsciiMazeRender(maze)
     # Starting on a clean screen, then drawing each generator step
