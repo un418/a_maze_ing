@@ -41,7 +41,7 @@ def maze_generation(
     # Starting on a clean screen, then drawing each generator step
     clear_term()
     op_count: int = animate_generation(
-        render, mazegen.gen(), val_data.ANIMATION_DELAY
+        render, mazegen.gen(), val_data.ANIMATION_SPEED
     )
     # modding perfect maze to generate non-Perfect
     if not val_data.PERFECT:

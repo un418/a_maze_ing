@@ -31,11 +31,11 @@ def maze_solver(
     # Non perfect step
     if not val_data.PERFECT:
         solved_path = non_perfect_solver(
-            maze, render, status_lines, val_data.ANIMATION_DELAY
+            maze, render, status_lines, val_data.ANIMATION_SPEED
         )
     else:
         solved_path = perfect_solver(
-            maze, render, status_lines, val_data.ANIMATION_DELAY
+            maze, render, status_lines, val_data.ANIMATION_SPEED
         )
 
     for status in status_lines:
