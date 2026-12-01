@@ -39,8 +39,7 @@ class Logo:
             Set of (x, y) coordinates the generator must leave closed.
 
         Raises:
-            MazeLogoError: If the grid is too small for the logo.
-            Or if Entry/Exit coordinates are in the logo coordinates
+            MazeLogoError: If the entry or exit is on a logo cell.
         """
         if self.maze.width < 8 or self.maze.height < 8:
             return set()  # empty set means the maze is too small.
