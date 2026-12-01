@@ -83,7 +83,7 @@ class Braider:
 
         return closed_sides
 
-    def _valid_open(self, curr_cell: Cell, side: Dir, grid: list[list[Cell]]) -> bool:
+    def _valid_open(self, curr_cell: Cell, side: Dir) -> bool:
         """Try to open a closed wall from a non-logo cell.
 
         Reject moves outside the grid or into the logo. Restore both wall
@@ -92,7 +92,6 @@ class Braider:
         Args:
             curr_cell: Cell on the starting side of the wall.
             side: Direction of the closed wall to try.
-            grid: Maze grid indexed by row and column.
 
         Returns:
             True if the opening was kept, or False if it was rejected.
@@ -100,6 +99,7 @@ class Braider:
         offset_x, offset_y = Step[side.name].value
         neighbor_y = curr_cell.y + offset_y
         neighbor_x = curr_cell.x + offset_x
+        grid: list[list[Cell]] = self.maze.grid
         if not (
             0 <= neighbor_y < self.maze.height and 0 <= neighbor_x < self.maze.width
         ):  # In case the neighbour is outside the maze!
@@ -117,7 +117,7 @@ class Braider:
             return False
         return True
 
-    def _3x3_scan(self, grid: list[list[Cell]]):
+    def _3x3_scan(self):
         """Detect any 3x3 square with all 12 internal walls open.
 
         Args:
@@ -126,6 +126,7 @@ class Braider:
         Returns:
             True if a fully open square exists, or False otherwise.
         """
+        ggrid: list[list[Cell]] = self.maze.grid
         for top in range(self.maze.height - 2):
             for left in range(self.maze.width - 2):
                 open_walls = 0
@@ -144,7 +145,7 @@ class Braider:
 
         return False
 
-    def _add_extra_loops(self, grid: list[list[Cell]], needed: int) -> int:
+    def _add_extra_loops(self, needed: int) -> int:
         """Try to add the remaining loops after the dead-end pass.
 
         Scan the closed sides of all non-logo cells, stopping when enough
@@ -157,6 +158,7 @@ class Braider:
         Returns:
             Number of openings kept, up to `needed`.
         """
+        grid: list[list[Cell]] = self.maze.grid
         added: int = 0
         for row in grid:
             for cell in row:
