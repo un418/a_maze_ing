@@ -61,7 +61,7 @@ def non_perfect_solver(
     solved_path = solver.solver()
     for x, y in solved_path:
         solver.maze.grid[y][x].state = CellState.SOLVER_VISITED
-        render.flush(render.frame(mode="default"))
+        render.flush(render.frame())
         if anim_speed > 0:
             sleep(1 / (60 * anim_speed))
 
@@ -94,7 +94,7 @@ def perfect_solver(
     try:
         while solver_iter:
             next(solver_iter)
-            frame = render.frame(mode="default")
+            frame = render.frame()
             render.flush(frame)
             if anim_speed > 0:
                 sleep(1 / (750 * anim_speed))
