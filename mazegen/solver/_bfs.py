@@ -61,8 +61,9 @@ class BFSsolver:
                 ):
                     continue  # skip out of bounds lookup
                 neighbour_cell = grid[neighbour_y][neighbour_x]
-                if not self._is_valid_cell(neighbour_cell) or self._was_seen(
-                    neighbour_cell, seen
+                if (
+                    not self._is_valid_cell(neighbour_cell)
+                    or self._was_seen(neighbour_cell, seen)
                 ):
                     continue
 
