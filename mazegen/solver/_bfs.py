@@ -7,10 +7,18 @@ from mazegen.generator import Cell, Maze
 
 
 class SolverError(Exception):
+    """Raised when a maze solver encounters a solving failure."""
+
     def __init__(self, msg: str = "Solver couldn't solve the maze") -> None:
+        """Store the reason why solving failed.
+
+        Args:
+            msg: Description of the solving failure.
+        """
         self.msg = msg
 
     def __str__(self):
+        """Return the solver error message."""
         return self.msg
 
 
@@ -38,9 +46,10 @@ class BFSsolver:
         from, then use those records to reconstruct the path.
 
         Returns:
-            Path as (x, y) coordinates, including the entry and exit
+            Path as (x, y) coordinates, including the entry and exit.
+
         Raises:
-            SolverError if the exit is unreachable.
+            SolverError: If the exit is unreachable.
         """
         queue: list[tuple[int, int]] = [self.maze.entry]
         seen: set[tuple[int, int]] = {self.maze.entry}

@@ -28,7 +28,14 @@ def show_term_cursor() -> None:
 
 
 def show_menu() -> str:
-    """Show app menu"""
+    """Print the maze menu and read the user's choice.
+
+    Returns:
+        The entered text with leading and trailing whitespace removed.
+
+    Raises:
+        EOFError: If the input stream closes before a choice is read.
+    """
 
     print("=== A-MAZE-ING ===")
     print("1. Regenerate maze")

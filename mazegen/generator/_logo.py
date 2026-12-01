@@ -93,6 +93,14 @@ class Logo:
         return set(logo_coords)
 
     def _check_entry_exit_logo(self, logo_coords: list[tuple[int, int]]) -> bool:
+        """Check whether either maze endpoint overlaps the logo.
+
+        Args:
+            logo_coords: Candidate `(x, y)` coordinates of the logo.
+
+        Returns:
+            True when the entry or exit is among the candidate coordinates.
+        """
 
         if self.maze.entry in logo_coords or self.maze.exit in logo_coords:
             return True

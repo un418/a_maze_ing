@@ -28,9 +28,11 @@ class MazeGenerator:
     ) -> None:
         """Generate the maze, then solve it.
 
+        The logo is skipped when either dimension is below eight cells.
+
         Args:
-            width: Number of columns, at least 8.
-            height: Number of rows, at least 8.
+            width: Number of columns.
+            height: Number of rows.
             entry: (x, y) of the entry, inside the maze.
             exit: (x, y) of the exit, inside the maze.
             perfect: True for a single path between any two cells, False

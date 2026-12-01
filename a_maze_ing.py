@@ -33,6 +33,19 @@ from maze_render._ascii_render import AsciiMazeRender
 def gen_solve_export(
     val_data: ConfigData,
 ) -> tuple[Maze, AsciiMazeRender, list[str], list[tuple[int, int]]]:
+    """Generate and solve a maze, then write it to the configured file.
+
+    Args:
+        val_data: Validated settings for generation, solving, and export.
+
+    Returns:
+        The original maze, the renderer used during solving, the status
+        messages, and the solution coordinates in entry-to-exit order.
+
+    Raises:
+        SystemExit: With status 42 after reporting a generation, solving,
+            or export error.
+    """
     # Cursor hidden during animations
     hide_term_cursor()
     try:

@@ -2,11 +2,16 @@ from ._validator import ConfigData
 
 
 def config_parser(config_name: str) -> dict[str, str]:
-    """
-    Builds a dictionary from the 'config.txt'
+    """Read key-value entries from a maze configuration file.
+
+    Args:
+        config_name: Path to the configuration file.
+
+    Returns:
+        A dictionary of stripped keys and values from the config entries.
 
     Raises:
-        ValueError: key/value unpacking fails.
+        ValueError: If an entry lacks an equals sign or a key is duplicated.
         OSError: If the configuration file cannot be opened or read.
     """
     config_data: dict[str, str] = {}
@@ -35,14 +40,18 @@ def config_parser(config_name: str) -> dict[str, str]:
 
 
 def config_validator(filepath: str) -> ConfigData:
-    """
-    Handles the config import and validation.
-    Returns object with validated data.
+    """Parse and validate a maze configuration file.
+
+    Args:
+        filepath: Path to the configuration file.
+
+    Returns:
+        The validated maze configuration.
 
     Raises:
-        ValidationError: If the parsed data violates 'ConfigData' constraints.
-        ValueError: key/value unpacking fails or there's no 'config.txt'
-        OSError: If the configuration file cannot be opened or read.
+        ValidationError: If the parsed data violates `ConfigData` constraints.
+        ValueError: If the file contains malformed entries or duplicate keys.
+        OSError: If the configuration file is missing or cannot be read.
     """
 
     config_data: dict[str, str] = config_parser(filepath)

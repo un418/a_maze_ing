@@ -125,6 +125,10 @@ class DeadEndSolver:
 
         Yields:
             Each cell reached along the path.
+
+        Raises:
+            SolverError: If more than one forward move is available.
+            KeyError: If no forward move is available before the exit.
         """
         x, y = self.start
         while True:
@@ -149,7 +153,8 @@ class DeadEndSolver:
             y: Row of the current cell.
 
         Returns:
-            Name of the only open, unvisited direction.
+            Name of the only open, unvisited direction, or an empty string
+            when no forward move is available.
 
         Raises:
             SolverError: If more than one direction is open.

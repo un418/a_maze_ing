@@ -140,6 +140,15 @@ class TestDefaultConfig(MazeChecks):
 
 
 def valid_coords_gen(max_width: int, max_height: int) -> list[tuple[int, int]]:
+    """List all `(x, y)` coordinates in a grid of the given dimensions.
+
+    Args:
+        max_width: Number of columns.
+        max_height: Number of rows.
+
+    Returns:
+        Coordinates available for sampling distinct endpoints.
+    """
 
     valid_coords: list[tuple[int, int]] = []
     for width in range(max_width):
@@ -149,6 +158,11 @@ def valid_coords_gen(max_width: int, max_height: int) -> list[tuple[int, int]]:
 
 
 def check_maze_output(maze: MazeGenerator) -> None:
+    """Check the solution endpoints and logo omission in a small maze.
+
+    Args:
+        maze: Generated maze whose solution endpoints and logo flags to check.
+    """
 
     assert maze.solution
     assert maze.solution[0] == maze.entry
@@ -160,6 +174,7 @@ def check_maze_output(maze: MazeGenerator) -> None:
 
 
 def test_small_mazes() -> None:
+    """Check solution endpoints and logo omission in both maze modes."""
 
     max_width: int = 7  # max size for a maze with no logo
     max_height: int = 7

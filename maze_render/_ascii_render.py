@@ -21,7 +21,8 @@ def _render_default_box(wall: int, state: CellState | None) -> str:
         state: Solver state of the cell, if any.
 
     Returns:
-        A 3-character string for the cell body, possibly colored.
+        Cell text spanning three terminal columns. Solver-visited cells
+        include ANSI color codes.
     """
     if state is CellState.DEAD_END:
         return "▒▒▒"
@@ -91,6 +92,9 @@ class AsciiMazeRender:
         """Render the maze as boxes.
 
         Args:
+            show_solution: Whether to highlight the coordinates in `solution`.
+            solution: Coordinates along the solution path, in `(x, y)` order.
+            color_theme: Unused argument. The active theme supplies the colors.
             mode: How a cell body is rendered (see `_BOX_RENDERERS`).
             cursor: Cell to highlight, e.g. the generator's current cell.
 

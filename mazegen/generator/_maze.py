@@ -28,6 +28,8 @@ class Maze:
         Args:
             width: Number of columns.
             height: Number of rows.
+            entry: `(x, y)` coordinates of the entry cell.
+            exit: `(x, y)` coordinates of the exit cell.
         """
         self.width = width
         self.height = height

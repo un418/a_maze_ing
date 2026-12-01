@@ -35,7 +35,9 @@ class OutputFile:
     def constructor(self) -> None:  # handle excpetions outside
         """Create the output file and write the maze, endpoints, and path.
 
-        Validate the solution before opening the file for writing.
+        Check that the solution is nonempty, starts and ends at the correct
+        cells, and has distinct consecutive coordinates before opening the
+        file. Check each step's direction while writing the path.
 
         Raises:
             OSError: If the output file cannot be created or written.

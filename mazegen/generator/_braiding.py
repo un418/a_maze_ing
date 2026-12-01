@@ -7,10 +7,18 @@ from ._maze import Maze
 
 
 class BraiderError(Exception):
+    """Raised when braiding cannot create the required independent loops."""
+
     def __init__(self, message="Couldn't generate a valid non-perfect maze!"):
+        """Store the reason why braiding failed.
+
+        Args:
+            message: Description of the braiding failure.
+        """
         self.message = message
 
     def __str__(self) -> str:
+        """Return the braiding error message."""
         return self.message
 
 

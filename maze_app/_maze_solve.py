@@ -23,10 +23,11 @@ def maze_solver(
         status_lines: Existing messages to extend with the solving result.
 
     Returns:
-        A list of (x, y) coordinates from entry to exit, inclusive,
+        A list of (x, y) coordinates from entry to exit, inclusive.
 
     Raises:
-        SolverError: If BFS cannot reach the exit.
+        SolverError: If the selected solver reports a solving failure.
+        KeyError: If the perfect solver runs out of forward moves.
     """
     # Non perfect step
     if not val_data.PERFECT:
@@ -87,6 +88,11 @@ def perfect_solver(
 
     Returns:
         The path as (x, y) coordinates, including both endpoints.
+
+    Raises:
+        SolverError: If dead-end filling encounters a sealed cell or the
+            remaining path has multiple forward moves.
+        KeyError: If the solver runs out of forward moves.
     """
     # Solving Perfect
     solver = DeadEndSolver(maze)
