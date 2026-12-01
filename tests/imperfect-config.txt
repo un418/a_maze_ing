@@ -14,4 +14,4 @@ PERFECT=False
 SEED=42
 
 # No animation during the tests
-ANIMATION_SPEED=0
+ANIMATION_DELAY=0

@@ -20,7 +20,7 @@ class ConfigData(BaseModel):
     OUTPUT_FILE: str = Field(min_length=5, max_length=50)
     PERFECT: bool
     SEED: int | None = None
-    ANIMATION_SPEED: float = Field(default=0.5, ge=0, le=1)
+    ANIMATION_DELAY: float = Field(default=1, ge=0, le=1)
 
     @field_validator("ENTRY", "EXIT", mode='before')
     @classmethod

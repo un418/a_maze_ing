@@ -1,10 +1,10 @@
+from time import sleep
+
 from config_parser import ConfigData
 from maze_render import AsciiMazeRender
 from mazegen.core import CellState
 from mazegen.generator import Maze
 from mazegen.solver import BFSsolver, DeadEndSolver
-
-from ._animation import pause
 
 
 def maze_solver(
@@ -31,11 +31,11 @@ def maze_solver(
     # Non perfect step
     if not val_data.PERFECT:
         solved_path = non_perfect_solver(
-            maze, render, status_lines, val_data.ANIMATION_SPEED
+            maze, render, status_lines, val_data.ANIMATION_DELAY
         )
     else:
         solved_path = perfect_solver(
-            maze, render, status_lines, val_data.ANIMATION_SPEED
+            maze, render, status_lines, val_data.ANIMATION_DELAY
         )
 
     for status in status_lines:
@@ -47,7 +47,7 @@ def non_perfect_solver(
     maze: Maze,
     render: AsciiMazeRender,
     status_lines: list[str],
-    speed: float,
+    delay_factor: float,
 ) -> list[tuple[int, int]]:
     """
     Find the shortest path with BFS and animate the resulting route.
@@ -56,7 +56,7 @@ def non_perfect_solver(
         maze: Generated maze, which may contain loops.
         render: Terminal renderer used to draw the path.
         status_lines: Messages to extend with the number of path moves.
-        speed: Animation speed, from 0 (no animation) to 1 (fastest).
+        delay_factor: Multiplies the pause between frames, 0 means no animation.
 
     Returns:
         The shortest path as (x, y) coordinates, including both endpoints.
@@ -72,9 +72,9 @@ def non_perfect_solver(
     solved_path = solver.solver()
     for x, y in solved_path:
         solver.maze.grid[y][x].state = CellState.SOLVER_VISITED
-        if speed > 0:
+        if delay_factor > 0:
             render.flush(render.frame(mode="default"))
-            pause(1 / 60, speed)
+            sleep((1 / 60) * delay_factor)
 
     status_lines.append(f"Maze solved in {len(solved_path) - 1} ops")
     return solved_path
@@ -84,7 +84,7 @@ def perfect_solver(
     maze: Maze,
     render: AsciiMazeRender,
     status_lines: list[str],
-    speed: float,
+    delay_factor: float,
 ) -> list[tuple[int, int]]:
     """
     Animate dead-end filling and record the remaining route.
@@ -96,7 +96,7 @@ def perfect_solver(
         maze: Generated perfect maze to solve.
         render: Terminal renderer to attach to the solver's working copy.
         status_lines: Messages to extend with the number of dead ends sealed.
-        speed: Animation speed, from 0 (no animation) to 1 (fastest).
+        delay_factor: Multiplies the pause between frames, 0 means no animation.
 
     Returns:
         The path as (x, y) coordinates, including both endpoints.
@@ -109,9 +109,9 @@ def perfect_solver(
     try:
         while solver_iter:
             next(solver_iter)
-            if speed > 0:
+            if delay_factor > 0:
                 render.flush(render.frame(mode="default"))
-                pause(1 / 750, speed)
+                sleep((1 / 750) * delay_factor)
     except StopIteration as e:
         status_lines.append(f"Maze solved in {e.value} ops")
 
