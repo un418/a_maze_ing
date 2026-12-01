@@ -25,6 +25,8 @@ def config_parser(config_name: str) -> dict[str, str]:
             )  # Only splits first '='. Value can have a '='
             key = key.strip()
             value = value.strip()
+            if not key or not value:
+                raise ValueError(f"{line} doesn't follow the 'KEY=VALUE' format")
 
             if key in config_data:
                 raise ValueError(f"{key} is duplicate")

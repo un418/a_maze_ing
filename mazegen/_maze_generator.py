@@ -44,6 +44,15 @@ class MazeGenerator:
             SolverError: If no path leads to the exit.
         """
 
+        for coords in (entry, exit):
+            x, y = coords
+            if x >= width or y >= height:
+                raise ValueError(
+                    "Coordinates cannot be larger/equal to the maze's size"
+                )
+            if x < 0 or y < 0:
+                raise ValueError("Coordinates cannot be less than zero")
+
         _maze = Maze(width=width, height=height, entry=entry, exit=exit)
 
         self.width = width
