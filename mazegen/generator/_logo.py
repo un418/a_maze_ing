@@ -38,9 +38,9 @@ class Logo:
 
         Returns:
             Set of (x, y) coordinates the generator must leave closed.
-            Empty if the width or height is below 8: the logo is skipped.
+            Empty if the width < 9 or height < 8: the logo is skipped.
         """
-        if self.width < 8 or self.height < 8:
+        if self.width < 9 or self.height < 8:
             return set()  # empty set means the maze is too small.
         logo_coords: list[tuple[int, int]] = []
         scale_factor = 0  # TODO (Bonus) Scaling
@@ -48,9 +48,6 @@ class Logo:
         size = 3 + scale_factor
 
         x_center, y_center = self.center
-        # Fixes logo blocking exit coordinates in some mazes with width 8
-        if self.width == 8:
-            x_center = x_center - 1
         # 4 - from top to bottom
         x, y = x_center - size, y_center - size
         logo_coords.append((x, y))
