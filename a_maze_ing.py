@@ -82,6 +82,9 @@ if __name__ == "__main__":
                 if not val_data.PERFECT:
                     render.attach(maze)
                 render.flush(render.frame(show_solution, solution))
+                # Printed again, the clear above erases them
+                for status in status_lines:
+                    print(status)
                 choice = show_menu()
                 if choice == "1":
                     new_val_data = val_data.model_copy(update={"SEED": None})
