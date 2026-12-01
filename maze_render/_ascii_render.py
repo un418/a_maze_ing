@@ -21,12 +21,12 @@ def _render_default_box(wall: int, state: CellState | None) -> str:
         state: Solver state of the cell, if any.
 
     Returns:
-        A 3-character string for the cell body.
+        A 3-character string for the cell body, possibly colored.
     """
     if state is CellState.DEAD_END:
         return "▒▒▒"
     if state is CellState.SOLVER_VISITED:
-        return "▓▓▓"
+        return f"{_solved_color}▓▓▓{_end_color}"
     if wall == 0b1111:
         return "███"
     return "   "
@@ -47,7 +47,11 @@ _color_themes: dict[str, tuple[str, str]] = {
     "orange": ("\033[38;5;208m", "\033[38;5;137m"),
     "red": ("\033[38;5;203m", "\033[38;5;131m"),
 }
+
 _end_color: str = "\033[0m"
+
+# Mid gray for solved cells, darker than the logo blocks
+_solved_color: str = "\033[38;5;243m"
 
 
 class AsciiMazeRender:
@@ -108,7 +112,7 @@ class AsciiMazeRender:
                 wall = cell.wall
                 state = cell.state
                 box = "░" * box_size if cell is cursor else render_box(wall, state)
-                width = len(box)
+                width = box_size  # len(box) would count color codes
                 if (cell.x, cell.y) == self.maze.entry:
                     box = f"{_color_themes['green'][0]} ■ {_end_color}"  # Green for entry cell
                 elif (cell.x, cell.y) == self.maze.exit:

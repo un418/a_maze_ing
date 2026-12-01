@@ -74,17 +74,17 @@ if __name__ == "__main__":
         maze, render, status_lines, solution = gen_solve_export(val_data)
         # Menu after full maze workflow
         try:
-            render.attach(maze)
             show_solution = False
             while True:
                 clear_term()
+                # Perfect: keep the solved maze. Non-perfect: show the original
+                if not val_data.PERFECT:
+                    render.attach(maze)
                 render.flush(render.frame(show_solution, solution))
                 choice = show_menu()
-
                 if choice == "1":
                     new_val_data = val_data.model_copy(update={"SEED": None})
-                    maze, _, status_lines, solution = gen_solve_export(new_val_data)
-                    render.attach(maze)
+                    maze, render, status_lines, solution = gen_solve_export(new_val_data)
                 if choice == "2":
                     show_solution = not show_solution
                 if choice == "3":
