@@ -9,7 +9,7 @@ from typing import Generator
 
 from mazegen.core import CellState, Dir, OppDir, Step
 from mazegen.generator import Cell, Maze
-from mazegen.solver import SolverError
+from ._bfs import SolverError
 
 
 class DeadEndSolver:
