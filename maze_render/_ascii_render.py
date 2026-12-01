@@ -23,8 +23,6 @@ def _render_default_box(wall: int, state: CellState | None) -> str:
     Returns:
         A 3-character string for the cell body, possibly colored.
     """
-    if state is CellState.DEAD_END:
-        return "▒▒▒"
     if state is CellState.SOLVER_VISITED:
         return f"{_solved_color}▓▓▓{_end_color}"
     if wall == 0b1111:

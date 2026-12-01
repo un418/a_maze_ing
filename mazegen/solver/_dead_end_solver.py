@@ -78,7 +78,7 @@ class DeadEndSolver:
             y: Row of the cell.
 
         Yields:
-            The cell, once marked DEAD_END, then once sealed.
+            The cell, once sealed.
 
         Returns:
             1 if the cell was sealed, 0 otherwise.
@@ -89,8 +89,6 @@ class DeadEndSolver:
         if cell.wall.bit_count() != 3:
             # not a dead end (any more): a branch, or already sealed
             return 0
-        cell.state = CellState.DEAD_END
-        yield cell
         step = self.opening(cell)
         dx, dy = Step[step].value
         nx, ny = x + dx, y + dy
