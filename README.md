@@ -74,6 +74,8 @@ make fclean        # clean, plus the built wheel
 make vclean        # remove the Poetry virtual envs of this project
 ```
 
+- **Line length**: `.flake8` raises it to 99 characters, the max allowed by PEP 8.
+
 ## Config file
 
 One `KEY=VALUE` pair per line. Lines starting with `#` are comments.
