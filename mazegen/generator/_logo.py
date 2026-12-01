@@ -48,7 +48,11 @@ class Logo:
         scale_factor = 0  # TODO (Bonus) Scaling
         # scale factor = ..... (depends on width and height)
         size = 3 + scale_factor
+
         x_center, y_center = self.center
+        # Fixes logo blocking exit coordinates in some mazes with width 8
+        if self.maze.width == 8:
+            x_center = x_center - 1
         # 4 - from top to bottom
         x, y = x_center - size, y_center - size
         logo_coords.append((x, y))
