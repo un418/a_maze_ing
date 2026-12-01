@@ -32,7 +32,7 @@ The program reads a config file, generates a random maze (reproducible with a se
 
 Two kinds of maze, picked with the `PERFECT` key:
 - **Perfect** (`PERFECT=True`): exactly one path between the entry and the exit, no loop at all.
-- **Pac-Man board** (`PERFECT=False`): every corridor is reachable, with loops and almost no dead-end.
+- **Pac-Man board** (`PERFECT=False`): every corridor is reachable, with loops and almost no dead-end. The centre, between the 4 and the 2 of the logo, is an open corridor.
 
 Each maze shows a **"42"** logo in the middle, made of fully closed cells (when the maze is big enough).
 

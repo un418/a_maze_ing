@@ -3,6 +3,7 @@
 from mazegen.core import Dir, OppDir, Step
 
 from ._cell import Cell
+from ._logo import Logo
 from ._maze import Maze
 
 
@@ -35,7 +36,8 @@ class Braider:
     def gen_braiding(self) -> None:
         """Reduce dead ends and create at least two independent loops.
 
-        Try the closed sides of each dead end outside the logo until an
+        Open the corridor between the 4 and the 2 of the logo first. Then
+        try the closed sides of each dead end outside the logo until an
         opening is accepted or all its sides have been tried. If fewer than
         two loops were added, try closed walls elsewhere in the maze.
 
@@ -49,7 +51,7 @@ class Braider:
             7,
         ]  # all 3 closed wall combos: 1110/1101/1011/0111
         grid: list[list[Cell]] = self.maze.grid
-        loop_count: int = 0
+        loop_count: int = self._open_corridor()
 
         for row in grid:
             for cell in row:
@@ -64,6 +66,23 @@ class Braider:
             loop_count = loop_count + self._add_extra_loops(2 - loop_count)
         if loop_count < 2:
             raise BraiderError
+
+    def _open_corridor(self) -> int:
+        """Open the walls of the corridor between the 4 and the 2.
+
+        An opening that would create a 3x3 open area is skipped.
+
+        Returns:
+            Number of walls opened.
+        """
+        opened: int = 0
+        logo = Logo(self.maze.width, self.maze.height)
+        for x, y, side in logo.gen_corridor():
+            cell: Cell = self.maze.grid[y][x]
+            # the DFS may have opened it already
+            if cell.wall & side and self._valid_open(cell, side):
+                opened = opened + 1
+        return opened
 
     @staticmethod
     def _closed_detection(cell: Cell) -> list[str]:

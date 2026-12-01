@@ -1,5 +1,7 @@
 """Logo drawn in the middle of the maze as fully closed cells."""
 
+from mazegen.core import Dir
+
 
 class MazeLogoError(Exception):
     """Raised if the entry or exit coordinates are on a logo cell."""
@@ -43,9 +45,7 @@ class Logo:
         if self.width < 9 or self.height < 8:
             return set()  # empty set means the maze is too small.
         logo_coords: list[tuple[int, int]] = []
-        scale_factor = 0  # TODO (Bonus) Scaling
-        # scale factor = ..... (depends on width and height)
-        size = 3 + scale_factor
+        size = 3
 
         x_center, y_center = self.center
         # 4 - from top to bottom
@@ -80,3 +80,27 @@ class Logo:
             logo_coords.append((x, y))
 
         return set(logo_coords)
+
+    def gen_corridor(self) -> list[tuple[int, int, Dir]]:
+        """Generate the walls to open in the corridor between the 4 and the 2.
+
+        From bottom to top: the first 3 cells are open north and south, the
+        4th is fully open, the 5th is open except on the east (the 2).
+
+        Returns:
+            (x, y, side) of each wall to open. Empty if the logo is skipped.
+        """
+        if self.width < 9 or self.height < 8:
+            return []
+        x, y = self.center
+        return [
+            (x, y + 1, Dir.S),  # 1st cell, opens on the maze below
+            (x, y + 1, Dir.N),
+            (x, y, Dir.N),
+            (x, y - 1, Dir.N),
+            (x, y - 2, Dir.N),  # 4th cell: fully open
+            (x, y - 2, Dir.W),
+            (x, y - 2, Dir.E),
+            (x, y - 3, Dir.N),  # 5th cell: only the east wall stays closed
+            (x, y - 3, Dir.W),
+        ]
