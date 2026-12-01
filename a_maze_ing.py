@@ -44,10 +44,13 @@ def gen_solve_export(
             sys.exit(42)
         # Solving the maze
         try:
-            solution = maze_solver(val_data, maze, render, status_lines)
+            solution = maze_solver(val_data, maze, render)
         except SolverError as e:
             print(f"Maze Solving Error: {e}", file=sys.stderr)
             sys.exit(42)
+        # Messages printed once generation and solving are done
+        for status in status_lines:
+            print(status)
     finally:
         # Shown again, even after Ctrl+C or an error
         show_term_cursor()
@@ -79,6 +82,9 @@ if __name__ == "__main__":
                 if not val_data.PERFECT:
                     render.attach(maze)
                 render.flush(render.frame(show_solution, solution))
+                # Printed again, the clear above erases them
+                for status in status_lines:
+                    print(status)
                 choice = show_menu()
                 if choice == "1":
                     new_val_data = val_data.model_copy(update={"SEED": None})
