@@ -102,7 +102,7 @@ ANIMATION_SPEED=1
 | `OUTPUT_FILE` | File the maze is written to |
 | `PERFECT` | `True` for a perfect maze, `False` for a Pac-Man board |
 | `SEED` | Seed of the random generator |
-| `ANIMATION_SPEED` | Factor from `0` to `1` applied to the pause between animation frames: `1` is the default speed, lower is faster, `0` removes the pause, so no animation |
+| `ANIMATION_SPEED` | Animation speed factor, `0` or more: `1` is the default speed, higher is faster (`2` = twice as fast), `0` removes the pause, so no animation |
 
 - Every key is mandatory except `SEED` and `ANIMATION_SPEED`, and a key can only appear once.
 - `x` is the column, `y` the row, and `0,0` is the top-left corner.
