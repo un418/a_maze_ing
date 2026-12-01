@@ -56,7 +56,7 @@ def non_perfect_solver(
         maze: Generated maze, which may contain loops.
         render: Terminal renderer used to draw the path.
         status_lines: Messages to extend with the number of path moves.
-        delay_factor: Multiplies the pause between frames, 0 means no animation.
+        delay_factor: Multiplies the pause between frames, 0 skips the pause.
 
     Returns:
         The shortest path as (x, y) coordinates, including both endpoints.
@@ -72,9 +72,8 @@ def non_perfect_solver(
     solved_path = solver.solver()
     for x, y in solved_path:
         solver.maze.grid[y][x].state = CellState.SOLVER_VISITED
-        if delay_factor > 0:
-            render.flush(render.frame(mode="default"))
-            sleep((1 / 60) * delay_factor)
+        render.flush(render.frame(mode="default"))
+        sleep((1 / 60) * delay_factor)
 
     status_lines.append(f"Maze solved in {len(solved_path) - 1} ops")
     return solved_path
@@ -96,7 +95,7 @@ def perfect_solver(
         maze: Generated perfect maze to solve.
         render: Terminal renderer to attach to the solver's working copy.
         status_lines: Messages to extend with the number of dead ends sealed.
-        delay_factor: Multiplies the pause between frames, 0 means no animation.
+        delay_factor: Multiplies the pause between frames, 0 skips the pause.
 
     Returns:
         The path as (x, y) coordinates, including both endpoints.
@@ -109,9 +108,8 @@ def perfect_solver(
     try:
         while solver_iter:
             next(solver_iter)
-            if delay_factor > 0:
-                render.flush(render.frame(mode="default"))
-                sleep((1 / 750) * delay_factor)
+            render.flush(render.frame(mode="default"))
+            sleep((1 / 750) * delay_factor)
     except StopIteration as e:
         status_lines.append(f"Maze solved in {e.value} ops")
 

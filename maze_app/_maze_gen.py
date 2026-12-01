@@ -66,7 +66,7 @@ def animate_generation(
         render: Renderer attached to the maze being carved.
         maze_generator: Iterator that yields the current cell and returns
             the operation count when carving finishes.
-        delay_factor: Multiplies the pause between frames, 0 means no animation.
+        delay_factor: Multiplies the pause between frames, 0 skips the pause.
 
     Returns:
         The number of DFS operations, including moves and backtracks.
@@ -76,6 +76,5 @@ def animate_generation(
             cursor = next(maze_generator)
         except StopIteration as finished:
             return finished.value
-        if delay_factor > 0:
-            render.flush(render.frame(cursor=cursor))
-            sleep((1 / 1500) * delay_factor)
+        render.flush(render.frame(cursor=cursor))
+        sleep((1 / 1500) * delay_factor)

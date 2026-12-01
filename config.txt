@@ -13,5 +13,5 @@ PERFECT=True
 # Optional seed for reproducibility
 SEED=42
 
-# Animation delay factor: 0 = no animation, 1 = default speed
+# Animation delay factor: 0 = no pause, 1 = default speed
 ANIMATION_DELAY=1
