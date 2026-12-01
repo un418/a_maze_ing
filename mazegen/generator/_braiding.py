@@ -7,8 +7,11 @@ from ._maze import Maze
 
 
 class BraiderError(Exception):
+    def __init__(self, message="Couldn't generate a valid non-perfect maze!")
+        self.message = message
+
     def __str__(self) -> str:
-        return "Couldn't generate a valid non-perfect maze!"
+        return self.message
 
 
 class Braider:
