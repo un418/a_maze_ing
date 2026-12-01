@@ -67,8 +67,6 @@ def non_perfect_solver(
         render.flush(render.frame(mode="default"))
         sleep(1 / 60)
 
-    for x, y in solved_path:
-        solver.maze.grid[y][x].state = None  # Clearing solved path
     status_lines.append(f"Maze solved in {len(solved_path) - 1} ops")
     return solved_path
 

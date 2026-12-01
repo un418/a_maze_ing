@@ -1,5 +1,7 @@
 """Find shortest paths through mazes using breadth-first search."""
 
+from copy import deepcopy
+
 from mazegen.core import Dir, Step
 from mazegen.generator import Cell, Maze
 
@@ -15,17 +17,19 @@ class SolverError(Exception):
 class BFSsolver:
     """Solve a maze by exploring cells in order of distance from the entry.
 
+    Works on a deep copy, so the given maze is never modified.
+
     Attributes:
-        maze: Generated maze to search.
+        maze: Working copy of the maze to search.
     """
 
     def __init__(self, maze: Maze):
-        """Store the maze for the search.
+        """Copy the maze for the search.
 
         Args:
             maze: Generated maze with closed outer walls.
         """
-        self.maze = maze
+        self.maze = deepcopy(maze)
 
     def solver(self) -> list[tuple[int, int]]:
         """Find the shortest path from the entry to the exit.
