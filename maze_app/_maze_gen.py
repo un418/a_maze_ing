@@ -23,7 +23,6 @@ def maze_generation(
     Raises:
         MazeLogoError: If the entry or exit is on a logo cell.
         BraiderError: If fewer than two loops can be created.
-        BraiderError: If fewer than two loops can be created.
     """
     status_lines: list[str] = []
     # Creates grid with every wall closed
