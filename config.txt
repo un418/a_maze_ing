@@ -12,3 +12,6 @@ PERFECT=True
 
 # Optional seed for reproducibility
 SEED=42
+
+# Animation speed: 0 = off, 1 = fastest
+ANIMATION_SPEED=0.5

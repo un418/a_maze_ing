@@ -1,9 +1,10 @@
-from time import sleep
 from typing import Generator
 
 from config_parser import ConfigData
 from maze_render import AsciiMazeRender, clear_term
 from mazegen.generator import Braider, Cell, Logo, Maze, MazeGenDFS
+
+from ._animation import pause
 
 
 def maze_generation(
@@ -40,7 +41,9 @@ def maze_generation(
     render = AsciiMazeRender(maze)
     # Starting on a clean screen, then drawing each generator step
     clear_term()
-    op_count: int = animate_generation(render, mazegen.gen())
+    op_count: int = animate_generation(
+        render, mazegen.gen(), val_data.ANIMATION_SPEED
+    )
     # modding perfect maze to generate non-Perfect
     if not val_data.PERFECT:
         braider = Braider(mazegen.maze)
@@ -56,6 +59,7 @@ def maze_generation(
 def animate_generation(
     render: AsciiMazeRender,
     maze_generator: Generator[Cell, None, int],
+    speed: float,
 ) -> int:
     """Draw each step of DFS maze generation in the terminal.
 
@@ -63,6 +67,7 @@ def animate_generation(
         render: Renderer attached to the maze being carved.
         maze_generator: Iterator that yields the current cell and returns
             the operation count when carving finishes.
+        speed: Animation speed, from 0 (no animation) to 1 (fastest).
 
     Returns:
         The number of DFS operations, including moves and backtracks.
@@ -72,5 +77,6 @@ def animate_generation(
             cursor = next(maze_generator)
         except StopIteration as finished:
             return finished.value
-        render.flush(render.frame(cursor=cursor))
-        sleep(1 / 1500)
+        if speed > 0:
+            render.flush(render.frame(cursor=cursor))
+            pause(1 / 1500, speed)
