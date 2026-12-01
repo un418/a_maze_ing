@@ -38,4 +38,3 @@ class CellState(Enum):
     """Solver marks on a cell, used by the renderer to colour it."""
 
     SOLVER_VISITED = auto()
-    DEAD_END = auto()
