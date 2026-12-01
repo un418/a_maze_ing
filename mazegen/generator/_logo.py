@@ -43,9 +43,7 @@ class Logo:
         if self.width < 9 or self.height < 8:
             return set()  # empty set means the maze is too small.
         logo_coords: list[tuple[int, int]] = []
-        scale_factor = 0  # TODO (Bonus) Scaling
-        # scale factor = ..... (depends on width and height)
-        size = 3 + scale_factor
+        size = 3
 
         x_center, y_center = self.center
         # 4 - from top to bottom
