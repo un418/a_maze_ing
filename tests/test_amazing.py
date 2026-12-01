@@ -177,3 +177,14 @@ def test_small_mazes() -> None:
                         width, height, entry, _exit, perfect_bool, seed
                     )
                     check_maze_output(maze)
+
+
+def test_logo_corridor() -> None:
+    """Check that the braider leaves no dead end between the 4 and the 2."""
+    # 21x21 maze: the corridor is on column 10, from row 7 to row 11
+    for seed in range(10):
+        maze = MazeGenerator(21, 21, (0, 0), (20, 20), False, seed)
+        for y in range(7, 12):
+            wall = maze.grid[y][10].wall
+            # a dead end has 3 closed walls: 14, 13, 11 or 7
+            assert wall not in (14, 13, 11, 7)
