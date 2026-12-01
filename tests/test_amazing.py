@@ -6,7 +6,7 @@ import pytest
 
 from config_parser import config_validator
 from mazegen import MazeGenerator
-from mazegen.core import Step
+from mazegen.core import Dir, Step
 
 
 def check_analyzer_verdict(output_file: str, verdict: str) -> None:
@@ -177,3 +177,20 @@ def test_small_mazes() -> None:
                         width, height, entry, _exit, perfect_bool, seed
                     )
                     check_maze_output(maze)
+
+
+def test_logo_corridor() -> None:
+    """Check that the corridor between the 4 and the 2 is always open."""
+    width = 21
+    height = 21
+    x_center = width // 2
+    y_center = height // 2
+
+    for perfect_bool in (True, False):
+        for seed in range(10):
+            maze = MazeGenerator(
+                width, height, (0, 0), (20, 20), perfect_bool, seed
+            )
+            # from the top of the logo to its bottom: no wall under the cells
+            for y in range(y_center - 4, y_center + 1):
+                assert not maze.grid[y][x_center].wall & Dir.S

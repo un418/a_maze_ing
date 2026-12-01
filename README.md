@@ -34,7 +34,7 @@ Two kinds of maze, picked with the `PERFECT` key:
 - **Perfect** (`PERFECT=True`): exactly one path between the entry and the exit, no loop at all.
 - **Pac-Man board** (`PERFECT=False`): every corridor is reachable, with loops and almost no dead-end.
 
-Each maze shows a **"42"** logo in the middle, made of fully closed cells (when the maze is big enough).
+Each maze shows a **"42"** logo in the middle, made of fully closed cells (when the maze is big enough). The column between the **4** and the **2** is always an open corridor.
 
 The generation part is meant to be reused: it ships as a standalone pip package, `mazegen`.
 
@@ -114,7 +114,7 @@ SEED=42
 3. If there is no unvisited neighbour left, go back to the previous cell.
 4. Stop when the stack is empty: every cell has been visited.
 
-The cells of the "42" logo are marked as visited before starting, so the DFS never opens them and they stay fully closed.
+The cells of the "42" logo and its open corridor are marked as visited before starting, so the DFS never touches them.
 
 ### Why this algorithm
 

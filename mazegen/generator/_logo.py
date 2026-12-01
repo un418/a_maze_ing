@@ -32,6 +32,9 @@ class Logo:
         self.width = width
         self.height = height
         self.center = (width // 2, height // 2)
+        # Fixes logo blocking exit coordinates in some mazes with width 8
+        if width == 8:
+            self.center = (self.center[0] - 1, self.center[1])
 
     def gen_coordset(self) -> set[tuple[int, int]]:
         """Generate the coordinates of the logo's fully closed cells.
@@ -48,9 +51,6 @@ class Logo:
         size = 3 + scale_factor
 
         x_center, y_center = self.center
-        # Fixes logo blocking exit coordinates in some mazes with width 8
-        if self.width == 8:
-            x_center = x_center - 1
         # 4 - from top to bottom
         x, y = x_center - size, y_center - size
         logo_coords.append((x, y))
@@ -83,3 +83,16 @@ class Logo:
             logo_coords.append((x, y))
 
         return set(logo_coords)
+
+    def gen_corridor(self) -> list[tuple[int, int]]:
+        """Generate the coordinates of the corridor between the 4 and the 2.
+
+        Returns:
+            (x, y) coordinates from top to bottom, over the logo's height.
+            Empty if the logo is skipped.
+        """
+        logo_coords = self.gen_coordset()
+        if not logo_coords:
+            return []
+        rows = [y for _, y in logo_coords]
+        return [(self.center[0], y) for y in range(min(rows), max(rows) + 1)]

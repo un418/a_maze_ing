@@ -20,12 +20,12 @@ class MazeGenDFS:
     Attributes:
         maze: Maze whose walls get carved in place.
         start: (x, y) the carving starts from.
-        visited: Coordinates already carved or reserved (the logo).
+        visited: Coordinates already carved or reserved (logo and corridor).
         rng: Random generator behind every DFS choice, built from the seed.
     """
 
     def __init__(self, maze: Maze, seed: int | None = None) -> None:
-        """Prepare a generator that carves `maze` around its logo cells.
+        """Prepare a generator that carves `maze` around its logo and corridor.
 
         Args:
             maze: Maze whose walls get carved in place.
@@ -34,7 +34,8 @@ class MazeGenDFS:
         self.maze = maze
         self.start = (0, 0)
         self.rng = Random(seed)
-        self.visited: set[tuple[int, int]] = set(maze.logo_coords)
+        reserved = set(maze.logo_coords) | set(maze.corridor_coords)
+        self.visited: set[tuple[int, int]] = reserved
 
     def gen(self) -> Generator[Cell, None, int]:
         """Carve the maze lazily, one step per iteration.
