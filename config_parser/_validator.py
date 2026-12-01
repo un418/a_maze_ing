@@ -14,8 +14,8 @@ class ConfigData(BaseModel):
         ValueError: for entry and exit coordinate violation.
     """
 
-    WIDTH: int = Field(ge=0, le=100)
-    HEIGHT: int = Field(ge=0, le=100)
+    WIDTH: int = Field(ge=0, le=10000)
+    HEIGHT: int = Field(ge=0, le=10000)
     ENTRY: tuple[int, int]
     EXIT: tuple[int, int]
     OUTPUT_FILE: str = Field(min_length=1, max_length=50)
