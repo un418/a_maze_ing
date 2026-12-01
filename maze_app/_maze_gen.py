@@ -21,8 +21,8 @@ def maze_generation(
         The generated maze, its renderer, and a list of status messages.
 
     Raises:
-        MazeLogoError: If the maze is too small for the 42 logo.
-        or if Entry/Exit coordinates are in logo coordinates
+        MazeLogoError: If the entry or exit is on a logo cell.
+        BraiderError: If fewer than two loops can be created.
         BraiderError: If fewer than two loops can be created.
     """
     status_lines: list[str] = []
