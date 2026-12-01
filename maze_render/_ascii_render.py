@@ -118,7 +118,7 @@ class AsciiMazeRender:
                 elif (
                     show_solution and (cell.x, cell.y) in solution
                 ):  # show solution toggle
-                    box = f"{path_color}▓▓▓{_end_color}"
+                    box = f"{path_color} ■ {_end_color}"
                 top += corner + (horizontal if wall & Dir.N else " ") * width
                 mid += (vertical if wall & Dir.W else " ") + box
                 if cell.x == self.maze.x_max:
