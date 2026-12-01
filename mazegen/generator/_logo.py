@@ -4,9 +4,7 @@ from ._maze import Maze
 
 
 class MazeLogoError(Exception):
-    """
-    Or if the Entry/Exit coordinates are in the logo coordinates
-    """
+    """Raised if the entry or exit coordinates are on a logo cell."""
 
     def __init__(self, message: str = "Unknown Maze Logo error") -> None:
         """Create the error.
