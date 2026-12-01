@@ -98,7 +98,7 @@ def perfect_solver(
             next(solver_iter)
             frame = render.frame(mode="default")
             render.flush(frame)
-            sleep(1 / 60)
+            sleep(1 / 750)
     except StopIteration as e:
         status_lines.append(f"Maze solved in {e.value} ops")
 
