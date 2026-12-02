@@ -1,6 +1,6 @@
 [project]
 name = "mazegen"
-version = "0.1.0"
+version = "1.0.0"
 description = "A standalone library to generate and solve mazes."
 authors = [
     {name = "apinho-a and adaferna"}

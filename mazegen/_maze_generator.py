@@ -45,7 +45,7 @@ class MazeGenerator:
         """
         # Inputs Guard
         if width <= 0 or height <= 0:
-            ValueError("Width and Height cannot be negative")
+            raise ValueError("Width and Height cannot be negative")
         for coords in (entry, exit):
             x, y = coords
             if x >= width or y >= height:

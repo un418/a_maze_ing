@@ -69,7 +69,15 @@ if __name__ == "__main__":
         # Importing configData Block
         try:
             val_data: ConfigData = config_importer(sys.argv)
-        except (ValueError, ValidationError, OSError, ImporterError) as e:
+        except ValidationError as e:
+            for error in e.errors(include_url=False):
+                loc: str = ""
+                if error["loc"]:
+                    loc = str(error["loc"][0])
+                print(f"Config Error: {loc} {error['msg']}")
+            sys.exit(42)
+
+        except (ValueError, OSError, ImporterError) as e:
             print(f"Config error: {e}", file=sys.stderr)
             sys.exit(42)
         maze, render, status_lines, solution = gen_solve_export(val_data)
@@ -88,7 +96,9 @@ if __name__ == "__main__":
                 choice = show_menu()
                 if choice == "1":
                     new_val_data = val_data.model_copy(update={"SEED": None})
-                    maze, render, status_lines, solution = gen_solve_export(new_val_data)
+                    maze, render, status_lines, solution = gen_solve_export(
+                        new_val_data
+                    )
                 if choice == "2":
                     show_solution = not show_solution
                 if choice == "3":
