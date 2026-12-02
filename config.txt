@@ -8,7 +8,7 @@ EXIT=19,14
 
 # Output and generation mode
 OUTPUT_FILE=maze.txt
-PERFECT=True
+PERFECT=False
 
 # Optional seed for reproducibility
 SEED=42
