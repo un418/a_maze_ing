@@ -169,6 +169,8 @@ Our first goal was to turn the perfect maze prototype into a CLI with a config f
 
 Splitting the work, reviewing pull requests, and testing with fixed seeds helped us integrate both modes. Next time, we'd test small mazes and install the wheel in a clean environment earlier.
 
+We could have the CLI use `mazegen` directly and let the terminal renderer subscribe to generation and solving steps.
+
 ### Tools
 
 We used GitHub Issues and Projects to track work, pull requests for review, and Slack to coordinate. Poetry and Make handle development commands. Pytest and the subject's analyzer check generated files, and GitHub Actions runs lint and tests. We used Obsidian for project notes and Excalidraw for the [code diagrams](docs/diagram/).
