@@ -6,9 +6,7 @@ from maze_render import AsciiMazeRender, clear_term
 from mazegen.generator import Braider, Cell, Maze, MazeGenDFS
 
 
-def maze_generation(
-    val_data: ConfigData,
-) -> tuple[Maze, AsciiMazeRender, list[str]]:
+def maze_generation(val_data: ConfigData) -> tuple[Maze, AsciiMazeRender, list[str]]:
     """Build and animate a maze using the configured generation mode.
 
     Args:

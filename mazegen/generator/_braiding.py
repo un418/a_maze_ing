@@ -42,12 +42,7 @@ class Braider:
         Raises:
             BraiderError: If fewer than two loops can be created.
         """
-        dead_ends: list[int] = [
-            14,
-            13,
-            11,
-            7,
-        ]  # all 3 closed wall combos: 1110/1101/1011/0111
+        dead_ends: list[int] = [14, 13, 11, 7]  # all 3 closed wall combos: 1110/1101/1011/0111
         grid: list[list[Cell]] = self.maze.grid
         loop_count: int = 0
 
@@ -100,9 +95,8 @@ class Braider:
         neighbor_y = curr_cell.y + offset_y
         neighbor_x = curr_cell.x + offset_x
         grid: list[list[Cell]] = self.maze.grid
-        if not (
-            0 <= neighbor_y < self.maze.height and 0 <= neighbor_x < self.maze.width
-        ):  # In case the neighbour is outside the maze!
+        # In case the neighbour is outside the maze!
+        if not (0 <= neighbor_y < self.maze.height and 0 <= neighbor_x < self.maze.width):
             return False
         neighbor_cell: Cell = grid[neighbor_y][neighbor_x]
         if neighbor_cell.logo:

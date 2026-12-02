@@ -1,5 +1,3 @@
-from typing import Any
-
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 
@@ -50,9 +48,7 @@ class ConfigData(BaseModel):
         for coords in (self.ENTRY, self.EXIT):
             x, y = coords
             if x >= self.WIDTH or y >= self.HEIGHT:
-                raise ValueError(
-                    "Coordinates cannot be larger/equal to the maze's size"
-                )
+                raise ValueError("Coordinates cannot be larger/equal to the maze's size")
             if x < 0 or y < 0:
                 raise ValueError("Coordinates cannot be less than zero")
 
