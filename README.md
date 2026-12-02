@@ -270,13 +270,13 @@ Each of us owns some parts, but we stay up to date on each other's:
 ### Planning
 
 - **Planned**: first a perfect maze prototype (DFS, logo, solver, render), then the application around it (config file, output file, seed), then the non-perfect mode, the menu and the package.
-- **How it went**: the prototype and the docs took the first weeks. The application parts were merged together, then the Makefile, the braiding, the menu and the package came in the last days, followed by a round of edge case fixes (small mazes, logo blocking the exit, input validation).
+- **How it went**: ...
 
 ### What worked well and what could be improved
 
-- **Worked well**: splitting the work by parts, reviewing every PR, and testing with fixed seeds made merging both modes easy.
-- **To improve**: test small mazes and install the wheel in a clean virtual env earlier, they hid most of our late bugs.
-- **Next time**: have the application use `mazegen` directly, with the render following the generation and solving steps.
+- **Worked well**: splitting the work by parts, reviewing every PR, and aligning our development workflows via the Makefile.
+- **To improve**: ...
+- **Next time**: ...
 
 ### Tools
 
