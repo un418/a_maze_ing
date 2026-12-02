@@ -71,7 +71,10 @@ if __name__ == "__main__":
             val_data: ConfigData = config_importer(sys.argv)
         except ValidationError as e:
             for error in e.errors(include_url=False):
-                print(f"Config Error: {error['msg']}")
+                loc: str = ""
+                if error["loc"]:
+                    loc = str(error["loc"][0])
+                print(f"Config Error: {loc} {error['msg']}")
             sys.exit(42)
 
         except (ValueError, OSError, ImporterError) as e:
