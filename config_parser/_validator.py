@@ -12,8 +12,8 @@ class ConfigData(BaseModel):
         ValueError: for entry and exit coordinate violation.
     """
 
-    WIDTH: int = Field(ge=0, le=10000)
-    HEIGHT: int = Field(ge=0, le=10000)
+    WIDTH: int = Field(ge=1)
+    HEIGHT: int = Field(ge=1)
     ENTRY: tuple[int, int]
     EXIT: tuple[int, int]
     OUTPUT_FILE: str = Field(min_length=1, max_length=50)
@@ -43,7 +43,7 @@ class ConfigData(BaseModel):
             ValueError: for entry and exit coordinate violation.
         """
         if self.ENTRY == self.EXIT:
-            raise ValueError("entry and exit coordinades cannot be the same")
+            raise ValueError("entry and exit coordinates cannot be the same")
 
         # Entry check
         x, y = self.ENTRY
