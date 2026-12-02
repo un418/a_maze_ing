@@ -2,222 +2,168 @@ _This project has been created as part of the 42 curriculum by adaferna, apinho-
 
 # A-Maze-ing
 
-## Table of Contents
-
-- [Description](#description)
-- [Instructions](#instructions)
-- [Config file](#config-file)
-- [Maze generation](#maze-generation)
-  - [Algorithm](#algorithm)
-  - [Why this algorithm](#why-this-algorithm)
-- [Maze solving](#maze-solving)
-  - [Algorithm](#algorithm-1)
-  - [Why this algorithm](#why-this-algorithm-1)
-- [Reusable module](#reusable-module)
-  - [Usage](#usage)
-- [License](#license)
-- [Team and project management](#team-and-project-management)
-  - [Roles](#roles)
-  - [Planning](#planning)
-  - [Tools](#tools)
-- [Bonus](#bonus)
-- [Resources](#resources)
-  - [AI Usage](#ai-usage)
-
 ## Description
 
-The goal of this project is to build a **maze generator** in Python.
+A-Maze-ing generates a maze from a configuration file, finds a shortest route, writes the result in hexadecimal, and displays the maze in an interactive terminal. The generator and solver can also be used from another Python project through the `mazegen` package.
 
-The program reads a config file, generates a random maze (reproducible with a seed), writes it to a file in hexadecimal and displays it in the terminal.
-
-Two kinds of maze, picked with the `PERFECT` key:
-- **Perfect** (`PERFECT=True`): exactly one path between the entry and the exit, no loop at all.
-- **Pac-Man board** (`PERFECT=False`): every corridor is reachable, with loops and almost no dead-end.
-
-Each maze shows a **"42"** logo in the middle, made of fully closed cells (when the maze is big enough).
-
-The generation part is meant to be reused: it ships as a standalone pip package, `mazegen`.
+The default configuration generates a non-perfect, Pac-Man-style board. Its corridors are connected, the four corners and centre are playable, and there are at least two independent loops. A perfect maze has exactly one route between any two playable cells. Both modes use fully closed cells to draw a “42” when the grid is large enough.
 
 ## Instructions
 
-**Requirements**: Python 3.10+ (with `venv`) and [Poetry](https://python-poetry.org/) 2.3+.
+Use Python 3.10 or later, Make, and Poetry 2.3 or later. If you have pipx and need to install Poetry, run `pipx install "poetry>=2.3"`.
+
+### Run with the project's virtual environment
+
+From the repository root, run these commands in Bash or Zsh. `make install` installs the dependencies. `source` activates the environment Poetry selected for the project, so the plain `python3` command uses those dependencies.
 
 ```bash
-python3 -m pip install --user pipx   # install pipx, if not already installed
-python3 -m pipx ensurepath           # then open a new terminal
-pipx install poetry                  # install Poetry, if not already installed
-pipx upgrade poetry                  # if older than 2.3
+make install
+source "$(poetry env info --path)/bin/activate"
+python3 a_maze_ing.py config.txt
 ```
 
-```bash
-make install    # install the dependencies in a virtual env
-make run        # generate a maze from config.txt
-```
+The script takes one configuration file. To use a different file, run `python3 a_maze_ing.py path/to/config.txt`. Run `deactivate` when you are finished. You can also use `make run` or `make run CONFIG=tests/perfect-config.txt` to run through Poetry.
 
-Or with another config file:
+### Terminal controls
 
-```bash
-make run CONFIG=<config_file>
-```
+After generation and solving finish, enter a menu number and press Enter.
 
-Other rules:
+| Choice | Action |
+| --- | --- |
+| `1` | Generate, solve, display, and export a new maze with the same settings and a fresh random seed. |
+| `2` | Toggle the coloured shortest-path overlay. Perfect mode keeps the view produced by dead-end filling. |
+| `3` | Cycle through the wall colours. |
+| `4` | Quit. |
 
-```bash
-make debug         # run the program under pdb
-make test          # run our pytest tests
-make analyzer      # run the program, then analyze its maze (CONFIG=<file>)
-make lint          # check the code with flake8 and mypy
-make lint-strict   # same, with mypy --strict
-make build         # build the mazegen wheel at the repo root
-make clean         # remove the caches and generated mazes
-make fclean        # clean, plus the built wheel
-make vclean        # remove the Poetry virtual envs of this project
-```
+The entry is marked in green and the exit in red. Generation is animated so you can see the depth-first search carve the grid and backtrack. The solving animation shows dead ends being sealed in perfect mode and draws the shortest route in non-perfect mode.
 
-- **Line length**: `.flake8` raises it to 99 characters, the max allowed by PEP 8.
+### Make targets
 
-## Config file
+| Target | Action |
+| --- | --- |
+| `make install` | Install the project and its dependencies with Poetry. |
+| `make run` | Run the application with `config.txt`. |
+| `make debug` | Start the application in Python's `pdb` debugger. |
+| `make test` | Run the pytest suite. |
+| `make analyzer` | Run the app, then analyze the exported maze with the script supplied by the subject. |
+| `make lint` | Run Flake8 and the subject's required mypy checks. |
+| `make lint-strict` | Run Flake8 and run mypy with `--strict`. |
+| `make build` | Build the `mazegen` wheel at the repository root. |
+| `make clean` | Remove Python and mypy caches and generated files matching `*maze.txt`. |
+| `make fclean` | Run `make clean` and remove the root `mazegen-*.whl`. |
+| `make vclean` | Remove the Poetry virtual environments for this project. |
 
-One `KEY=VALUE` pair per line. Lines starting with `#` are comments.
+Use `CONFIG=path/to/config.txt` to select another file for `run`, `debug`, or `analyzer`. To analyze an existing export directly, run `python3 tests/maze_analyzer.py maze.txt` in the activated environment. Add `--max-dead-ends 0` to check whether a non-perfect export meets the no-real-dead-ends bonus criterion.
+
+## Configuration file
+
+Use one `KEY=VALUE` pair per line with uppercase keys. The parser ignores blank lines and lines beginning with `#` and trims whitespace around keys and values. Each key can appear once. Supply a value for every key you include.
 
 ```ini
-# Maze size, in cells
+# Size in cells
 WIDTH=20
 HEIGHT=15
 
-# Coordinates x,y
+# Coordinates are x,y
 ENTRY=0,0
 EXIT=19,14
 
 OUTPUT_FILE=maze.txt
-PERFECT=True
+PERFECT=False
+
+# Optional settings
 SEED=42
 ANIMATION_SPEED=1
 ```
 
-| Key | Description |
-| --- | --- |
-| `WIDTH`, `HEIGHT` | Maze size, in cells |
-| `ENTRY`, `EXIT` | Entry and exit coordinates `x,y`, different and inside the maze |
-| `OUTPUT_FILE` | File the maze is written to |
-| `PERFECT` | `True` for a perfect maze, `False` for a Pac-Man board |
-| `SEED` | Seed of the random generator |
-| `ANIMATION_SPEED` | Animation speed factor, `0` or more: `1` is the default speed, higher is faster (`2` = twice as fast), `0` removes the pause, so no animation |
+| Key | Required | Meaning |
+| --- | --- | --- |
+| `WIDTH`, `HEIGHT` | Yes | Columns and rows in cells. Use positive integers up to 10,000. The grid must fit two distinct endpoints and, for non-perfect mode, at least two independent loops. |
+| `ENTRY`, `EXIT` | Yes | Distinct `x,y` coordinates inside the grid and outside any logo cell. `0,0` is the top-left cell and `x` is the column. |
+| `OUTPUT_FILE` | Yes | Output path, 1–50 characters. A relative path is resolved from the directory where you run the program. An existing file at that path is overwritten. |
+| `PERFECT` | Yes | `True` selects a perfect maze. `False` selects a non-perfect maze and is the value in [the supplied configuration](config.txt). |
+| `SEED` | No | Integer used to reproduce generation with the same settings. Omit it for a fresh seed. |
+| `ANIMATION_SPEED` | No | Nonnegative speed factor. `1` is the default, `2` halves the pauses between frames, and `0` removes the pauses while still drawing frames. |
 
-- Every key is mandatory except `SEED` and `ANIMATION_SPEED`, and a key can only appear once.
-- `x` is the column, `y` the row, and `0,0` is the top-left corner.
+The logo needs at least 9 columns and 8 rows. If either dimension is smaller, the application prints a message and generates the maze without the logo.
 
-## Maze generation
+## Generation and solving
 
-### Algorithm
+The generator starts with every wall closed and reserves the cells that form the “42”. It uses **randomized depth-first search**, also called recursive backtracking, with an explicit stack. At each step it chooses an unvisited neighbour, opens the shared wall on both cells, and moves there. When it runs out of neighbours, it backtracks.
 
-**Randomized depth-first search**, also called the *recursive backtracker*. It's written with an explicit stack instead of recursion.
+We chose this algorithm because opening one passage to each newly visited cell creates a spanning tree over the playable cells. That gives the perfect mode connectivity and a unique route by construction. The explicit stack avoids Python's recursion limit and makes it straightforward to draw each carving and backtracking step.
 
-1. Start from a cell and mark it as visited.
-2. Pick a random unvisited neighbour, open the wall between the two cells and move there.
-3. If there is no unvisited neighbour left, go back to the previous cell.
-4. Stop when the stack is empty: every cell has been visited.
+For a non-perfect maze, **braiding** opens additional walls, starting at dead ends. Each accepted opening adds one independent loop. If the dead-end pass adds fewer than two loops, the braider tries other closed walls. It keeps the outer border and logo closed and rejects openings that would create a fully open 3×3 area.
 
-The cells of the "42" logo are marked as visited before starting, so the DFS never opens them and they stay fully closed.
+The CLI solves a perfect maze by sealing dead ends on a working copy until it can walk the unique route from entry to exit. For non-perfect mazes it uses **breadth-first search** (BFS), which finds a shortest route by exploring outward in order of distance from the entry. The standalone library uses BFS in both modes.
 
-### Why this algorithm
+## Output format
 
-- **Simple to write**: a stack, a set of visited cells, and one wall opened at each step.
-- **Always a perfect maze**: like every spanning-tree algorithm, each cell is reached exactly once, so there is no loop and no closed-off area.
+The output has one row per line and one hexadecimal digit per cell. Each set bit represents a closed wall.
 
-## Maze solving
+| Direction | North | East | South | West |
+| --- | --- | --- | --- | --- |
+| Bit value | `1` | `2` | `4` | `8` |
 
-### Algorithm
-
-**Dead-end filling**. Instead of looking for the path, the solver removes everything that is *not* the path.
-
-1. Find every dead end: a cell with only one opening left (3 walls closed), except the entry and the exit.
-2. Wall it up: close its last opening, on both sides. Its neighbour may now become a dead end too.
-3. Do it again, pass after pass, until there is no dead end left.
-4. Only the path from the entry to the exit is still open: walk it from the entry, there is only one way to go at each cell.
-
-### Why this algorithm
-
-Mostly because it looks cool. In the animation, every dead-end corridor shrinks back at the same time, one cell per pass, until only the solution is left. A BFS or an A\* would find the path just as well, but watching them is much less fun.
+For example, `3` means the north and east walls are closed. After the grid comes a blank line, then the entry coordinates, exit coordinates, and shortest path on three separate lines. The path is a series of `N`, `E`, `S`, and `W` moves from the entry to the exit. Every line ends with a newline.
 
 ## Reusable module
 
-- **What**: the `mazegen` package, with the maze generation and solving. It's used through one class, `MazeGenerator`.
-- **Not included**: config parsing, output file and display stay in the application.
-- **How**: build the wheel with `make build`, then install and use it as below.
+The standalone `mazegen` package exposes the `MazeGenerator` class. It takes dimensions, endpoints, a generation mode, and an optional seed. Creating an instance generates and solves the maze. Configuration parsing, terminal rendering, and text export belong to the CLI.
 
-### Usage
+From this repository, rebuild the wheel with `make build`. Install the wheel with pip in the virtual environment of the project that will use it. If you run the install from a different directory, use the path to the wheel in this checkout.
 
 ```bash
-pip install mazegen-0.1.0-py3-none-any.whl
+python3 -m pip install ./mazegen-0.1.0-py3-none-any.whl
 ```
 
 ```python
 from mazegen import MazeGenerator
 
 maze = MazeGenerator(
-    width=20,      # in cells, at least 8
-    height=15,     # in cells, at least 8
-    entry=(0, 0),  # (x, y), (0, 0) is top-left
+    width=20,
+    height=15,
+    entry=(0, 0),
     exit=(19, 14),
-    perfect=True,  # False: adds loops
-    seed=42,       # optional, reproducible maze
+    perfect=False,
+    seed=42,
 )
 
-print(maze.grid[0][0].wall)  # grid[y][x]
-print(maze.solution)  # shortest path of (x, y)
+cell = maze.grid[0][0]  # grid[y][x] of cells
+print(cell.wall)        # closed-wall bitmask
+print(cell.logo)        # whether this cell belongs to the "42"
+print(maze.solution)    # shortest path as (x, y) pairs, including both endpoints
 ```
 
-- **Walls**: `cell.wall` is the sum of the closed walls: North 1, East 2, South 4, West 8 (`3` = north and east).
-- **Logo**: `cell.logo` is `True` for the fully closed cells of the "42" logo.
-
-## License
-
-- **MIT**, see [LICENSE.md](LICENSE.md). It covers the whole repository, `mazegen` included.
-- **Reuse**: later projects can use, modify and distribute `mazegen`, as long as they keep the copyright and license notice.
+The module has its own [usage notes](mazegen/README.md). The repository and package use the [MIT license](LICENSE.md), which permits reuse and distribution under its terms.
 
 ## Team and project management
 
 ### Roles
 
-- **adaferna**: maze generation, solver and terminal render.
-- **apinho-a**: config file parsing and validation.
+- **adaferna** built the initial maze generator, dead-end solver, and terminal renderer, and led the Makefile, packaging, and CI work.
+- **apinho-a** built the configuration parser and validator, outputfile export, non-perfect braider and BFS solver, and integrated the CLI workflow and interactive menu.
+- Both of us reviewed changes, tested edge cases, and worked on making the application and package usable.
 
-Each of us owns some parts, but we stay up to date on each other's:
+### Planning and retrospective
 
-- **Sharing**: we share what we do, so both of us know the other's parts.
-- **Kanban**: we brainstorm together when we define the tasks on the board.
-- **PR reviews**: reviewing the other's code is how we learn it, and the other's point of view often helps improve it.
+Our first goal was to turn the perfect maze prototype into a CLI with a config file and export. We then added braiding and BFS for non-perfect mazes, built the interactive menu, and split out the `mazegen` package.
 
-### Planning
-
-> Your anticipated planning and how it evolved until the end - _From Subject_
+Splitting the work, reviewing pull requests, and testing with fixed seeds helped us integrate both modes. Next time, we'd test small mazes and install the wheel in a clean environment earlier.
 
 ### Tools
 
-- **GitHub Projects**: a kanban board to follow our tasks.
-- **Slack**: to share news and stay in touch day to day.
-- **Issues and pull requests**: one issue per task, one branch per issue, and every PR is reviewed by the other teammate before it's merged into `master`.
-
-## Bonus
-
-- **Animated generation**: the maze is drawn while it's being carved, with a cursor on the current cell, so you can watch the backtracking.
+We used GitHub Issues and Projects to track work, pull requests for review, and Slack to coordinate. Poetry and Make handle development commands. Pytest and the subject's analyzer check generated files, and GitHub Actions runs lint and tests. We used Obsidian for project notes and Excalidraw for the [code diagrams](docs/diagram/).
 
 ## Resources
 
-- [Maze generation algorithm](https://en.wikipedia.org/wiki/Maze_generation_algorithm) and [Maze-solving algorithm](https://en.wikipedia.org/wiki/Maze-solving_algorithm) on Wikipedia: the classic algorithms, all in one place.
-- [Randomized Depth-First Search Algorithm for Maze Generation](https://medium.com/@nacerkroudir/randomized-depth-first-search-algorithm-for-maze-generation-fb2d83702742) by Nacer Kroudir
-- [Maze Generation Algorithms - An Exploration](https://professor-l.github.io/mazes/): each algorithm animated, with a short explanation.
-- [Choose a License](https://choosealicense.com/): to pick the license of the reusable module.
-- [Obsidian.md](https://obsidian.md/) to take notes while working on this project. You can find them [here](https://github.com/un418/42.common.core/blob/master/_docs/99_Projects/M2_A-Maze_Ing.md).
+- Background on maze generation and spanning trees. [Maze generation algorithms](https://en.wikipedia.org/wiki/Maze_generation_algorithm)
+- Background on breadth-first search, dead-end filling, and other maze solvers. [Maze-solving algorithms](https://en.wikipedia.org/wiki/Maze-solving_algorithm)
+- Interactive visual explanations of generation strategies. [Maze Generation Algorithms: An Exploration](https://professor-l.github.io/mazes/)
+- Python's seeded random generator. [Python `random` documentation](https://docs.python.org/3/library/random.html)
+- Virtual environment management and activation. [Poetry documentation](https://python-poetry.org/docs/managing-environments/)
 
-### AI Usage
+### AI usage
 
-Claude (Anthropic) was used during this project for:
-- **Clarifying concepts**: graphs and spanning trees, maze algorithms, bitmasks, packaging.
-- **Project management**: tidying the GitHub Projects board (formatting the issues, filling in labels, assignees and status). Only the tedious part: it never suggested solutions or design approaches, which stay ours.
-- **Docstrings**: drafting the Google-style docstrings.
-- **This README**: structure and English.
-- **Code diagrams**: drawn with the Excalidraw MCP in [docs/diagram/](docs/diagram/), and kept up to date with [this prompt](docs/diagram/UPDATE_PROMPT.md).
-
-AI-assisted or not, every change goes through a PR reviewed by the other teammate.
+- **Claude** helped explain graphs, maze algorithms, bitmasks, and packaging. It also helped organise the project board, draft docstrings and README text, and turn code structure into Excalidraw diagrams.
+- **Codex** helped review code, checking requirements, reproduce edge cases, and draft README instructions.
