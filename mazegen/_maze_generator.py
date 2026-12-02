@@ -43,7 +43,9 @@ class MazeGenerator:
             BraiderError: If the braider could not make at least 2 loops.
             SolverError: If no path leads to the exit.
         """
-
+        # Inputs Guard
+        if width <=0 or height <= 0:
+            ValueError("Width and Height cannot be negative")
         for coords in (entry, exit):
             x, y = coords
             if x >= width or y >= height:
@@ -52,7 +54,7 @@ class MazeGenerator:
                 )
             if x < 0 or y < 0:
                 raise ValueError("Coordinates cannot be less than zero")
-
+        
         _maze = Maze(width=width, height=height, entry=entry, exit=exit)
 
         self.width = width
