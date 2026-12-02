@@ -63,7 +63,8 @@ def animate_generation(
         try:
             cursor = next(maze_generator)
         except StopIteration as finished:
-            return finished.value
+            op_count: int = finished.value
+            return op_count
         render.flush(render.frame(cursor=cursor))
         if anim_speed > 0:
             sleep(1 / (1500 * anim_speed))

@@ -10,7 +10,7 @@ class SolverError(Exception):
     def __init__(self, msg: str = "Solver couldn't solve the maze") -> None:
         self.msg = msg
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.msg
 
 

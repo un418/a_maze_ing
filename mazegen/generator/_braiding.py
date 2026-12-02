@@ -7,7 +7,7 @@ from ._maze import Maze
 
 
 class BraiderError(Exception):
-    def __init__(self, message="Couldn't generate a valid non-perfect maze!"):
+    def __init__(self, message: str = "Couldn't generate a valid non-perfect maze!") -> None:
         self.message = message
 
     def __str__(self) -> str:
@@ -51,7 +51,7 @@ class Braider:
                 if cell.wall in dead_ends and not cell.logo:
                     closed_sides: list[str] = self._closed_detection(cell)
                     for side in closed_sides:
-                        if self._valid_open(cell, Dir[side]):
+                        if self._valid_open(cell, side):
                             loop_count = loop_count + 1
                             break
 
@@ -70,15 +70,15 @@ class Braider:
         Returns:
             Names of the cell's closed sides, such as N and E.
         """
-        closed_sides: list = []
+        closed_sides: list[str] = []
 
-        for direction in Dir:
+        for name, direction in Dir.__members__.items():
             if cell.wall & direction:
-                closed_sides.append(direction.name)
+                closed_sides.append(name)
 
         return closed_sides
 
-    def _valid_open(self, curr_cell: Cell, side: Dir) -> bool:
+    def _valid_open(self, curr_cell: Cell, side: str) -> bool:
         """Try to open a closed wall from a non-logo cell.
 
         Reject moves outside the grid or into the logo. Restore both wall
@@ -86,12 +86,12 @@ class Braider:
 
         Args:
             curr_cell: Cell on the starting side of the wall.
-            side: Direction of the closed wall to try.
+            side: Name of the closed side to try, such as N or E.
 
         Returns:
             True if the opening was kept, or False if it was rejected.
         """
-        offset_x, offset_y = Step[side.name].value
+        offset_x, offset_y = Step[side].value
         neighbor_y = curr_cell.y + offset_y
         neighbor_x = curr_cell.x + offset_x
         grid: list[list[Cell]] = self.maze.grid
@@ -103,8 +103,8 @@ class Braider:
             return False
         neighbor_wall_bkp: int = neighbor_cell.wall
         curr_wall_bkp: int = curr_cell.wall
-        curr_cell.wall = curr_cell.wall - side
-        neighbor_cell.wall = neighbor_cell.wall - Dir[OppDir[side.name].value]
+        curr_cell.wall = curr_cell.wall - Dir[side]
+        neighbor_cell.wall = neighbor_cell.wall - Dir[OppDir[side].value]
         if self._3x3_scan():
             curr_cell.wall = curr_wall_bkp
             neighbor_cell.wall = neighbor_wall_bkp
@@ -155,7 +155,7 @@ class Braider:
                 if not cell.logo:
                     closed_sides: list[str] = self._closed_detection(cell)
                     for side in closed_sides:
-                        if self._valid_open(cell, Dir[side]):
+                        if self._valid_open(cell, side):
                             added = added + 1
                             if added == needed:
                                 return added

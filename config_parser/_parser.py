@@ -47,4 +47,4 @@ def config_validator(filepath: str) -> ConfigData:
     """
 
     config_data: dict[str, str] = config_parser(filepath)
-    return ConfigData(**config_data)
+    return ConfigData.model_validate(config_data)

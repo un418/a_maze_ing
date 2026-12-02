@@ -3,7 +3,7 @@
 from typing import IO
 
 from mazegen.core import Step
-from mazegen.generator import Maze
+from mazegen.generator import Cell, Maze
 
 
 class OutputFile:
@@ -70,7 +70,7 @@ class OutputFile:
 
         return True
 
-    def _maze_layout_writer(self, file: IO, grid: list[list]) -> None:
+    def _maze_layout_writer(self, file: IO[str], grid: list[list[Cell]]) -> None:
         """Write each row of cell wall masks as hexadecimal digits.
 
         Add a blank line after the grid to separate it from the path metadata.
@@ -84,7 +84,7 @@ class OutputFile:
             file.write("\n")
         file.write("\n")
 
-    def _entry_exit_writer(self, file: IO) -> None:
+    def _entry_exit_writer(self, file: IO[str]) -> None:
         """Write the configured entry and exit on separate lines.
 
         Args:
@@ -95,7 +95,7 @@ class OutputFile:
         file.write(f"{entry_x},{entry_y}\n")
         file.write(f"{exit_x},{exit_y}\n")
 
-    def _path_dir_writer(self, file: IO) -> None:
+    def _path_dir_writer(self, file: IO[str]) -> None:
         """Write the solution as a sequence of cardinal direction letters.
 
         Convert each consecutive pair into a direction, including the move
