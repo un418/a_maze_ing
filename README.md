@@ -2,6 +2,24 @@ _This project has been created as part of the 42 curriculum by adaferna, apinho-
 
 # A-Maze-ing
 
+## Table of Contents
+
+- [Description](#description)
+- [Instructions](#instructions)
+  - [Run with the project's virtual environment](#run-with-the-projects-virtual-environment)
+  - [Terminal controls](#terminal-controls)
+  - [Make targets](#make-targets)
+- [Configuration file](#configuration-file)
+- [Generation and solving](#generation-and-solving)
+- [Output format](#output-format)
+- [Reusable module](#reusable-module)
+- [Team and project management](#team-and-project-management)
+  - [Roles](#roles)
+  - [Planning and retrospective](#planning-and-retrospective)
+  - [Tools](#tools)
+- [Resources](#resources)
+  - [AI usage](#ai-usage)
+
 ## Description
 
 A-Maze-ing generates a maze from a configuration file, finds a shortest route, writes the result in hexadecimal, and displays the maze in an interactive terminal. The generator and solver can also be used from another Python project through the `mazegen` package.
