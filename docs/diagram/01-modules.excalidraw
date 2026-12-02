@@ -237,6 +237,10 @@
         {
           "type": "arrow",
           "id": "a1"
+        },
+        {
+          "type": "arrow",
+          "id": "a16"
         }
       ],
       "updated": 1,
@@ -461,7 +465,7 @@
       "x": 370,
       "y": 370,
       "width": 220,
-      "height": 110,
+      "height": 130,
       "angle": 0,
       "strokeColor": "#22c55e",
       "backgroundColor": "#b2f2bb",
@@ -491,6 +495,10 @@
         {
           "type": "arrow",
           "id": "a9"
+        },
+        {
+          "type": "arrow",
+          "id": "a16"
         }
       ],
       "updated": 1,
@@ -500,9 +508,9 @@
     {
       "id": "rend_t",
       "type": "text",
-      "x": 403.2,
-      "y": 375.0,
-      "width": 153.6,
+      "x": 374.4,
+      "y": 385.0,
+      "width": 211.2,
       "height": 100.0,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -523,8 +531,8 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "maze_render\nAsciiMazeRender\nclear_term\nhide_term_cursor\nshow_term_cursor",
-      "originalText": "maze_render\nAsciiMazeRender\nclear_term\nhide_term_cursor\nshow_term_cursor",
+      "text": "maze_render\nAsciiMazeRender\nclear_term \u00b7 show_menu\nhide_term_cursor\nshow_term_cursor",
+      "originalText": "maze_render\nAsciiMazeRender\nclear_term \u00b7 show_menu\nhide_term_cursor\nshow_term_cursor",
       "fontSize": 16,
       "fontFamily": 5,
       "textAlign": "center",
@@ -703,7 +711,7 @@
       "x": 355,
       "y": 700,
       "width": 300,
-      "height": 90,
+      "height": 110,
       "angle": 0,
       "strokeColor": "#4a9eed",
       "backgroundColor": "#a5d8ff",
@@ -758,10 +766,10 @@
     {
       "id": "gen_t",
       "type": "text",
-      "x": 361.0,
+      "x": 370.6,
       "y": 715.0,
-      "width": 288.0,
-      "height": 60.0,
+      "width": 268.8,
+      "height": 80.0,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -781,8 +789,8 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "mazegen.generator\nMaze \u00b7 Cell \u00b7 MazeGenDFS\nLogo \u00b7 Braider \u00b7 MazeLogoError",
-      "originalText": "mazegen.generator\nMaze \u00b7 Cell \u00b7 MazeGenDFS\nLogo \u00b7 Braider \u00b7 MazeLogoError",
+      "text": "mazegen.generator\nMaze \u00b7 Cell \u00b7 MazeGenDFS\nLogo \u00b7 Braider\nMazeLogoError \u00b7 BraiderError",
+      "originalText": "mazegen.generator\nMaze \u00b7 Cell \u00b7 MazeGenDFS\nLogo \u00b7 Braider\nMazeLogoError \u00b7 BraiderError",
       "fontSize": 16,
       "fontFamily": 5,
       "textAlign": "center",
@@ -1403,9 +1411,9 @@
       "id": "a9",
       "type": "arrow",
       "x": 480,
-      "y": 480,
+      "y": 500,
       "width": 0,
-      "height": 220,
+      "height": 200,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -1432,7 +1440,7 @@
         ],
         [
           0,
-          220
+          200
         ]
       ],
       "lastCommittedPoint": null,
@@ -1556,9 +1564,9 @@
       "id": "a12",
       "type": "arrow",
       "x": 540,
-      "y": 790,
+      "y": 810,
       "width": 90,
-      "height": 70,
+      "height": 50,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -1585,7 +1593,7 @@
         ],
         [
           90,
-          70
+          50
         ]
       ],
       "lastCommittedPoint": null,
@@ -1608,8 +1616,8 @@
       "type": "rectangle",
       "x": 890,
       "y": 545,
-      "width": 270,
-      "height": 90,
+      "width": 290,
+      "height": 110,
       "angle": 0,
       "strokeColor": "#4c6ef5",
       "backgroundColor": "#bac8ff",
@@ -1648,10 +1656,10 @@
     {
       "id": "mgen_t",
       "type": "text",
-      "x": 895.4,
+      "x": 900.6,
       "y": 560.0,
-      "width": 259.2,
-      "height": 60.0,
+      "width": 268.8,
+      "height": 80.0,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -1671,8 +1679,8 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "mazegen\nMazeGenerator\nMazeLogoError \u00b7 SolverError",
-      "originalText": "mazegen\nMazeGenerator\nMazeLogoError \u00b7 SolverError",
+      "text": "mazegen\nMazeGenerator\nMazeLogoError \u00b7 BraiderError\nSolverError",
+      "originalText": "mazegen\nMazeGenerator\nMazeLogoError \u00b7 BraiderError\nSolverError",
       "fontSize": 16,
       "fontFamily": 5,
       "textAlign": "center",
@@ -1772,9 +1780,9 @@
       "id": "a14",
       "type": "arrow",
       "x": 890,
-      "y": 610,
-      "width": 245,
-      "height": 90,
+      "y": 620,
+      "width": 235,
+      "height": 100,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -1800,8 +1808,8 @@
           0
         ],
         [
-          -245,
-          90
+          -235,
+          100
         ]
       ],
       "lastCommittedPoint": null,
@@ -1822,10 +1830,10 @@
     {
       "id": "a15",
       "type": "arrow",
-      "x": 990,
-      "y": 635,
-      "width": 60,
-      "height": 65,
+      "x": 1000,
+      "y": 655,
+      "width": 40,
+      "height": 45,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -1851,8 +1859,8 @@
           0
         ],
         [
-          -60,
-          65
+          -40,
+          45
         ]
       ],
       "lastCommittedPoint": null,
@@ -1863,6 +1871,61 @@
       },
       "endBinding": {
         "elementId": "solv",
+        "focus": 0,
+        "gap": 4
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "a16",
+      "type": "arrow",
+      "x": 495,
+      "y": 170,
+      "width": 100,
+      "height": 200,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 280404111,
+      "version": 1,
+      "versionNonce": 1632246736,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -100,
+          0
+        ],
+        [
+          -100,
+          200
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "main",
+        "focus": 0,
+        "gap": 4
+      },
+      "endBinding": {
+        "elementId": "rend",
         "focus": 0,
         "gap": 4
       },

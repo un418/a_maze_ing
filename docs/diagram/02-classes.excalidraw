@@ -115,7 +115,7 @@
       "x": 40,
       "y": 136,
       "width": 380,
-      "height": 184.0,
+      "height": 164,
       "angle": 0,
       "strokeColor": "#4a9eed",
       "backgroundColor": "#ffffff",
@@ -153,7 +153,7 @@
       "x": 57.20000000000002,
       "y": 148.0,
       "width": 345.59999999999997,
-      "height": 160.0,
+      "height": 140.0,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -173,8 +173,8 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "maze: Maze\nstart: tuple[int, int]\nrng: Random\nvisited: set[tuple[int, int]]\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nimport_logoset(logoset)\ngen() -> Generator[Cell]\ngen_possible_step(x, y) -> list[str]",
-      "originalText": "maze: Maze\nstart: tuple[int, int]\nrng: Random\nvisited: set[tuple[int, int]]\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nimport_logoset(logoset)\ngen() -> Generator[Cell]\ngen_possible_step(x, y) -> list[str]",
+      "text": "maze: Maze\nstart: tuple[int, int]\nrng: Random\nvisited: set[tuple[int, int]]\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ngen() -> Generator[Cell]\ngen_possible_step(x, y) -> list[str]",
+      "originalText": "maze: Maze\nstart: tuple[int, int]\nrng: Random\nvisited: set[tuple[int, int]]\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ngen() -> Generator[Cell]\ngen_possible_step(x, y) -> list[str]",
       "fontSize": 16,
       "fontFamily": 5,
       "textAlign": "center",
@@ -211,6 +211,10 @@
         {
           "type": "text",
           "id": "logo_h_t"
+        },
+        {
+          "type": "arrow",
+          "id": "r2"
         }
       ],
       "updated": 1,
@@ -281,14 +285,6 @@
         {
           "type": "text",
           "id": "logo_b_t"
-        },
-        {
-          "type": "arrow",
-          "id": "raise1"
-        },
-        {
-          "type": "arrow",
-          "id": "r2"
         }
       ],
       "updated": 1,
@@ -321,8 +317,8 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "maze: Maze\ncenter: tuple[int, int]\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ngen_coordset() -> set[tuple]",
-      "originalText": "maze: Maze\ncenter: tuple[int, int]\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ngen_coordset() -> set[tuple]",
+      "text": "width, height: int\ncenter: tuple[int, int]\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ngen_coordset() -> set[tuple]",
+      "originalText": "width, height: int\ncenter: tuple[int, int]\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ngen_coordset() -> set[tuple]",
       "fontSize": 16,
       "fontFamily": 5,
       "textAlign": "center",
@@ -334,9 +330,9 @@
     {
       "id": "lerr",
       "type": "rectangle",
-      "x": 120,
-      "y": 550.0,
-      "width": 220,
+      "x": 510,
+      "y": 300,
+      "width": 200,
       "height": 56,
       "angle": 0,
       "strokeColor": "#ef4444",
@@ -372,8 +368,8 @@
     {
       "id": "lerr_t",
       "type": "text",
-      "x": 167.6,
-      "y": 558.0,
+      "x": 547.6,
+      "y": 308.0,
       "width": 124.8,
       "height": 40.0,
       "angle": 0,
@@ -408,10 +404,10 @@
     {
       "id": "raise1",
       "type": "arrow",
-      "x": 230,
-      "y": 500.0,
+      "x": 600,
+      "y": 260,
       "width": 0,
-      "height": 50.0,
+      "height": 40,
       "angle": 0,
       "strokeColor": "#ef4444",
       "backgroundColor": "transparent",
@@ -439,16 +435,16 @@
       "points": [
         [
           0,
-          0.0
+          0
         ],
         [
           0,
-          50.0
+          40
         ]
       ],
       "lastCommittedPoint": null,
       "startBinding": {
-        "elementId": "logo_b",
+        "elementId": "maze_b",
         "focus": 0,
         "gap": 4
       },
@@ -464,8 +460,8 @@
     {
       "id": "raise1_t",
       "type": "text",
-      "x": 204.8,
-      "y": 516.25,
+      "x": 574.8,
+      "y": 271.25,
       "width": 50.4,
       "height": 17.5,
       "angle": 0,
@@ -501,7 +497,7 @@
       "id": "br_h",
       "type": "rectangle",
       "x": 40,
-      "y": 650.0,
+      "y": 560,
       "width": 380,
       "height": 36,
       "angle": 0,
@@ -535,7 +531,7 @@
       "id": "br_h_t",
       "type": "text",
       "x": 192.2,
-      "y": 656.75,
+      "y": 566.75,
       "width": 75.6,
       "height": 22.5,
       "angle": 0,
@@ -571,9 +567,9 @@
       "id": "br_b",
       "type": "rectangle",
       "x": 40,
-      "y": 686.0,
+      "y": 596,
       "width": 380,
-      "height": 144.0,
+      "height": 164,
       "angle": 0,
       "strokeColor": "#4a9eed",
       "backgroundColor": "#ffffff",
@@ -599,6 +595,10 @@
         {
           "type": "arrow",
           "id": "r3"
+        },
+        {
+          "type": "arrow",
+          "id": "raise3"
         }
       ],
       "updated": 1,
@@ -608,10 +608,10 @@
     {
       "id": "br_b_t",
       "type": "text",
-      "x": 52.400000000000006,
-      "y": 698.0,
-      "width": 355.2,
-      "height": 120.0,
+      "x": 57.20000000000002,
+      "y": 608.0,
+      "width": 345.59999999999997,
+      "height": 140.0,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -631,8 +631,8 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "maze: Maze\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ngen_braiding()\n_closed_detection(cell) -> list[str]\n_valid_open(cell, side, grid) -> bool\n_3x3_scan(grid) -> bool",
-      "originalText": "maze: Maze\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ngen_braiding()\n_closed_detection(cell) -> list[str]\n_valid_open(cell, side, grid) -> bool\n_3x3_scan(grid) -> bool",
+      "text": "maze: Maze\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ngen_braiding()\n_closed_detection(cell) -> list[str]\n_valid_open(cell, side) -> bool\n_3x3_scan() -> bool\n_add_extra_loops(needed) -> int",
+      "originalText": "maze: Maze\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ngen_braiding()\n_closed_detection(cell) -> list[str]\n_valid_open(cell, side) -> bool\n_3x3_scan() -> bool\n_add_extra_loops(needed) -> int",
       "fontSize": 16,
       "fontFamily": 5,
       "textAlign": "center",
@@ -729,7 +729,7 @@
       "x": 500,
       "y": 136,
       "width": 320,
-      "height": 104,
+      "height": 124,
       "angle": 0,
       "strokeColor": "#4a9eed",
       "backgroundColor": "#ffffff",
@@ -754,10 +754,6 @@
         },
         {
           "type": "arrow",
-          "id": "r2"
-        },
-        {
-          "type": "arrow",
           "id": "r3"
         },
         {
@@ -771,6 +767,14 @@
         {
           "type": "arrow",
           "id": "r8"
+        },
+        {
+          "type": "arrow",
+          "id": "raise1"
+        },
+        {
+          "type": "arrow",
+          "id": "r2"
         }
       ],
       "updated": 1,
@@ -783,7 +787,7 @@
       "x": 525.6,
       "y": 148.0,
       "width": 268.8,
-      "height": 80.0,
+      "height": 100.0,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -803,8 +807,8 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "width, height: int\nx_max, y_max: int\nentry, exit: tuple[int, int]\ngrid: list[list[Cell]]",
-      "originalText": "width, height: int\nx_max, y_max: int\nentry, exit: tuple[int, int]\ngrid: list[list[Cell]]",
+      "text": "width, height: int\nx_max, y_max: int\nentry, exit: tuple[int, int]\ngrid: list[list[Cell]]\nlogo_coords: set[tuple]",
+      "originalText": "width, height: int\nx_max, y_max: int\nentry, exit: tuple[int, int]\ngrid: list[list[Cell]]\nlogo_coords: set[tuple]",
       "fontSize": 16,
       "fontFamily": 5,
       "textAlign": "center",
@@ -817,7 +821,7 @@
       "id": "cell_h",
       "type": "rectangle",
       "x": 500,
-      "y": 340,
+      "y": 400,
       "width": 320,
       "height": 36,
       "angle": 0,
@@ -855,7 +859,7 @@
       "id": "cell_h_t",
       "type": "text",
       "x": 638.4,
-      "y": 346.75,
+      "y": 406.75,
       "width": 43.199999999999996,
       "height": 22.5,
       "angle": 0,
@@ -891,7 +895,7 @@
       "id": "cell_b",
       "type": "rectangle",
       "x": 500,
-      "y": 376,
+      "y": 436,
       "width": 320,
       "height": 104,
       "angle": 0,
@@ -929,7 +933,7 @@
       "id": "cell_b_t",
       "type": "text",
       "x": 549.6,
-      "y": 388.0,
+      "y": 448.0,
       "width": 220.8,
       "height": 80.0,
       "angle": 0,
@@ -966,7 +970,7 @@
       "type": "rectangle",
       "x": 900,
       "y": 100,
-      "width": 350,
+      "width": 390,
       "height": 36,
       "angle": 0,
       "strokeColor": "#22c55e",
@@ -1002,7 +1006,7 @@
     {
       "id": "rend_h_t",
       "type": "text",
-      "x": 994.0,
+      "x": 1014.0,
       "y": 106.75,
       "width": 162.0,
       "height": 22.5,
@@ -1040,8 +1044,8 @@
       "type": "rectangle",
       "x": 900,
       "y": 136,
-      "width": 350,
-      "height": 124,
+      "width": 390,
+      "height": 244,
       "angle": 0,
       "strokeColor": "#22c55e",
       "backgroundColor": "#ffffff",
@@ -1072,10 +1076,10 @@
     {
       "id": "rend_b_t",
       "type": "text",
-      "x": 950.2,
-      "y": 148.0,
-      "width": 249.6,
-      "height": 100.0,
+      "x": 917.4,
+      "y": 158.0,
+      "width": 355.2,
+      "height": 200.0,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -1095,8 +1099,8 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "maze: Maze\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nattach(maze)\nframe(mode, cursor) -> str\nflush(frame)",
-      "originalText": "maze: Maze\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nattach(maze)\nframe(mode, cursor) -> str\nflush(frame)",
+      "text": "maze: Maze\n_theme_gen: Generator\n_current_color_theme: tuple[str, str]\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nattach(maze)\nframe(show_solution, solution,\ncolor_theme, mode, cursor) -> str\nflush(frame)\nadvance_color_theme()\n_gen_color_theme() -> Generator",
+      "originalText": "maze: Maze\n_theme_gen: Generator\n_current_color_theme: tuple[str, str]\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nattach(maze)\nframe(show_solution, solution,\ncolor_theme, mode, cursor) -> str\nflush(frame)\nadvance_color_theme()\n_gen_color_theme() -> Generator",
       "fontSize": 16,
       "fontFamily": 5,
       "textAlign": "center",
@@ -1109,8 +1113,8 @@
       "id": "outf_h",
       "type": "rectangle",
       "x": 900,
-      "y": 344.0,
-      "width": 350,
+      "y": 474,
+      "width": 390,
       "height": 36,
       "angle": 0,
       "strokeColor": "#1098ad",
@@ -1146,8 +1150,8 @@
     {
       "id": "outf_h_t",
       "type": "text",
-      "x": 1021.0,
-      "y": 350.75,
+      "x": 1041.0,
+      "y": 480.75,
       "width": 108.0,
       "height": 22.5,
       "angle": 0,
@@ -1183,8 +1187,8 @@
       "id": "outf_b",
       "type": "rectangle",
       "x": 900,
-      "y": 380.0,
-      "width": 350,
+      "y": 510,
+      "width": 390,
       "height": 224.0,
       "angle": 0,
       "strokeColor": "#1098ad",
@@ -1216,8 +1220,8 @@
     {
       "id": "outf_b_t",
       "type": "text",
-      "x": 926.2,
-      "y": 392.0,
+      "x": 946.2,
+      "y": 522.0,
       "width": 297.59999999999997,
       "height": 200.0,
       "angle": 0,
@@ -1253,8 +1257,8 @@
       "id": "cfg_h",
       "type": "rectangle",
       "x": 900,
-      "y": 644.0,
-      "width": 350,
+      "y": 764,
+      "width": 390,
       "height": 36,
       "angle": 0,
       "strokeColor": "#f59e0b",
@@ -1286,8 +1290,8 @@
     {
       "id": "cfg_h_t",
       "type": "text",
-      "x": 956.2,
-      "y": 650.75,
+      "x": 976.2,
+      "y": 770.75,
       "width": 237.6,
       "height": 22.5,
       "angle": 0,
@@ -1323,9 +1327,9 @@
       "id": "cfg_b",
       "type": "rectangle",
       "x": 900,
-      "y": 680.0,
-      "width": 350,
-      "height": 184.0,
+      "y": 800,
+      "width": 390,
+      "height": 204,
       "angle": 0,
       "strokeColor": "#f59e0b",
       "backgroundColor": "#ffffff",
@@ -1356,10 +1360,10 @@
     {
       "id": "cfg_b_t",
       "type": "text",
-      "x": 940.6,
-      "y": 692.0,
+      "x": 960.6,
+      "y": 812.0,
       "width": 268.8,
-      "height": 160.0,
+      "height": 180.0,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -1379,8 +1383,8 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "WIDTH, HEIGHT: int\nENTRY, EXIT: tuple[int, int]\nOUTPUT_FILE: str\nPERFECT: bool\nSEED: int | None = None\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ntuple_conv(coords)\nvalidation()",
-      "originalText": "WIDTH, HEIGHT: int\nENTRY, EXIT: tuple[int, int]\nOUTPUT_FILE: str\nPERFECT: bool\nSEED: int | None = None\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ntuple_conv(coords)\nvalidation()",
+      "text": "WIDTH, HEIGHT: int\nENTRY, EXIT: tuple[int, int]\nOUTPUT_FILE: str\nPERFECT: bool\nSEED: int | None = None\nANIMATION_SPEED: float = 1\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ntuple_conv(coords)\nvalidation()",
+      "originalText": "WIDTH, HEIGHT: int\nENTRY, EXIT: tuple[int, int]\nOUTPUT_FILE: str\nPERFECT: bool\nSEED: int | None = None\nANIMATION_SPEED: float = 1\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ntuple_conv(coords)\nvalidation()",
       "fontSize": 16,
       "fontFamily": 5,
       "textAlign": "center",
@@ -1491,6 +1495,10 @@
         {
           "type": "text",
           "id": "des_b_t"
+        },
+        {
+          "type": "arrow",
+          "id": "raise4"
         }
       ],
       "updated": 1,
@@ -1671,8 +1679,8 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "maze: Maze\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nsolver() -> list[tuple]\n_was_seen(cell, seen) -> bool\n_is_valid_cell(cell) -> bool",
-      "originalText": "maze: Maze\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nsolver() -> list[tuple]\n_was_seen(cell, seen) -> bool\n_is_valid_cell(cell) -> bool",
+      "text": "maze: Maze (deepcopy)\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nsolver() -> list[tuple]\n_was_seen(cell, seen) -> bool\n_is_valid_cell(cell) -> bool",
+      "originalText": "maze: Maze (deepcopy)\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nsolver() -> list[tuple]\n_was_seen(cell, seen) -> bool\n_is_valid_cell(cell) -> bool",
       "fontSize": 16,
       "fontFamily": 5,
       "textAlign": "center",
@@ -1713,6 +1721,10 @@
         {
           "type": "arrow",
           "id": "raise2"
+        },
+        {
+          "type": "arrow",
+          "id": "raise4"
         }
       ],
       "updated": 1,
@@ -1957,7 +1969,7 @@
       "id": "zcore",
       "type": "rectangle",
       "x": 20,
-      "y": 910,
+      "y": 1030,
       "width": 1250,
       "height": 190,
       "angle": 0,
@@ -1986,7 +1998,7 @@
       "id": "zcore_l",
       "type": "text",
       "x": 32,
-      "y": 920,
+      "y": 1040,
       "width": 129.6,
       "height": 22.5,
       "angle": 0,
@@ -2022,7 +2034,7 @@
       "id": "dir_h",
       "type": "rectangle",
       "x": 40,
-      "y": 955,
+      "y": 1075,
       "width": 220,
       "height": 36,
       "angle": 0,
@@ -2056,7 +2068,7 @@
       "id": "dir_h_t",
       "type": "text",
       "x": 79.8,
-      "y": 961.75,
+      "y": 1081.75,
       "width": 140.4,
       "height": 22.5,
       "angle": 0,
@@ -2092,7 +2104,7 @@
       "id": "dir_b",
       "type": "rectangle",
       "x": 40,
-      "y": 991,
+      "y": 1111,
       "width": 220,
       "height": 44.0,
       "angle": 0,
@@ -2126,7 +2138,7 @@
       "id": "dir_b_t",
       "type": "text",
       "x": 63.60000000000001,
-      "y": 1003.0,
+      "y": 1123.0,
       "width": 172.79999999999998,
       "height": 20.0,
       "angle": 0,
@@ -2162,7 +2174,7 @@
       "id": "opp_h",
       "type": "rectangle",
       "x": 280,
-      "y": 955,
+      "y": 1075,
       "width": 220,
       "height": 36,
       "angle": 0,
@@ -2196,7 +2208,7 @@
       "id": "opp_h_t",
       "type": "text",
       "x": 319.8,
-      "y": 961.75,
+      "y": 1081.75,
       "width": 140.4,
       "height": 22.5,
       "angle": 0,
@@ -2232,7 +2244,7 @@
       "id": "opp_b",
       "type": "rectangle",
       "x": 280,
-      "y": 991,
+      "y": 1111,
       "width": 220,
       "height": 44.0,
       "angle": 0,
@@ -2266,7 +2278,7 @@
       "id": "opp_b_t",
       "type": "text",
       "x": 303.6,
-      "y": 1003.0,
+      "y": 1123.0,
       "width": 172.79999999999998,
       "height": 20.0,
       "angle": 0,
@@ -2302,7 +2314,7 @@
       "id": "cs_h",
       "type": "rectangle",
       "x": 520,
-      "y": 955,
+      "y": 1075,
       "width": 280,
       "height": 36,
       "angle": 0,
@@ -2340,7 +2352,7 @@
       "id": "cs_h_t",
       "type": "text",
       "x": 573.6,
-      "y": 961.75,
+      "y": 1081.75,
       "width": 172.79999999999998,
       "height": 22.5,
       "angle": 0,
@@ -2376,9 +2388,9 @@
       "id": "cs_b",
       "type": "rectangle",
       "x": 520,
-      "y": 991,
+      "y": 1111,
       "width": 280,
-      "height": 64.0,
+      "height": 44,
       "angle": 0,
       "strokeColor": "#0ca678",
       "backgroundColor": "#ffffff",
@@ -2410,9 +2422,9 @@
       "id": "cs_b_t",
       "type": "text",
       "x": 592.8,
-      "y": 1003.0,
+      "y": 1123.0,
       "width": 134.4,
-      "height": 40.0,
+      "height": 20.0,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -2432,8 +2444,8 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "SOLVER_VISITED\nDEAD_END",
-      "originalText": "SOLVER_VISITED\nDEAD_END",
+      "text": "SOLVER_VISITED",
+      "originalText": "SOLVER_VISITED",
       "fontSize": 16,
       "fontFamily": 5,
       "textAlign": "center",
@@ -2446,7 +2458,7 @@
       "id": "step_h",
       "type": "rectangle",
       "x": 900,
-      "y": 955,
+      "y": 1075,
       "width": 250,
       "height": 36,
       "angle": 0,
@@ -2480,7 +2492,7 @@
       "id": "step_h_t",
       "type": "text",
       "x": 965.6,
-      "y": 961.75,
+      "y": 1081.75,
       "width": 118.8,
       "height": 22.5,
       "angle": 0,
@@ -2516,7 +2528,7 @@
       "id": "step_b",
       "type": "rectangle",
       "x": 900,
-      "y": 991,
+      "y": 1111,
       "width": 250,
       "height": 84.0,
       "angle": 0,
@@ -2550,7 +2562,7 @@
       "id": "step_b_t",
       "type": "text",
       "x": 943.4,
-      "y": 1003.0,
+      "y": 1123.0,
       "width": 163.2,
       "height": 60.0,
       "angle": 0,
@@ -2586,7 +2598,7 @@
       "id": "corenote",
       "type": "text",
       "x": 40,
-      "y": 1110,
+      "y": 1230,
       "width": 1016.4,
       "height": 17.5,
       "angle": 0,
@@ -2713,10 +2725,10 @@
     {
       "id": "r2",
       "type": "arrow",
-      "x": 420,
-      "y": 400,
+      "x": 500,
+      "y": 200,
       "width": 80,
-      "height": 200,
+      "height": 178,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -2747,18 +2759,26 @@
           0
         ],
         [
-          80,
-          -200
+          -40,
+          0
+        ],
+        [
+          -40,
+          178
+        ],
+        [
+          -80,
+          178
         ]
       ],
       "lastCommittedPoint": null,
       "startBinding": {
-        "elementId": "logo_b",
+        "elementId": "maze_b",
         "focus": 0,
         "gap": 4
       },
       "endBinding": {
-        "elementId": "maze_b",
+        "elementId": "logo_h",
         "focus": 0,
         "gap": 4
       },
@@ -2769,9 +2789,9 @@
     {
       "id": "r2_t",
       "type": "text",
-      "x": 443.2,
-      "y": 301.25,
-      "width": 33.6,
+      "x": 434.8,
+      "y": 280.25,
+      "width": 50.4,
       "height": 17.5,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -2792,8 +2812,8 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "maze",
-      "originalText": "maze",
+      "text": "builds",
+      "originalText": "builds",
       "fontSize": 14,
       "fontFamily": 5,
       "textAlign": "center",
@@ -2806,9 +2826,9 @@
       "id": "r3",
       "type": "arrow",
       "x": 420,
-      "y": 740,
+      "y": 650,
       "width": 80,
-      "height": 512,
+      "height": 400,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -2840,7 +2860,7 @@
         ],
         [
           80,
-          -512
+          -400
         ]
       ],
       "lastCommittedPoint": null,
@@ -2862,7 +2882,7 @@
       "id": "r3_t",
       "type": "text",
       "x": 443.2,
-      "y": 491.25,
+      "y": 441.25,
       "width": 33.6,
       "height": 17.5,
       "angle": 0,
@@ -2990,9 +3010,9 @@
       "id": "r5",
       "type": "arrow",
       "x": 900,
-      "y": 362,
+      "y": 492,
       "width": 80,
-      "height": 142,
+      "height": 242,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -3023,8 +3043,16 @@
           0
         ],
         [
+          -60,
+          0
+        ],
+        [
+          -60,
+          -242
+        ],
+        [
           -80,
-          -142
+          -242
         ]
       ],
       "lastCommittedPoint": null,
@@ -3045,8 +3073,8 @@
     {
       "id": "r5_t",
       "type": "text",
-      "x": 843.2,
-      "y": 297.25,
+      "x": 823.2,
+      "y": 382.25,
       "width": 33.6,
       "height": 17.5,
       "angle": 0,
@@ -3182,9 +3210,9 @@
       "id": "r7",
       "type": "arrow",
       "x": 1330,
-      "y": 462,
-      "width": 550,
-      "height": 222,
+      "y": 456,
+      "width": 510,
+      "height": 231,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -3215,20 +3243,16 @@
           0
         ],
         [
-          -40,
+          -460,
           0
         ],
         [
-          -40,
-          -132
+          -460,
+          -231
         ],
         [
-          -550,
-          -132
-        ],
-        [
-          -550,
-          -222
+          -510,
+          -231
         ]
       ],
       "lastCommittedPoint": null,
@@ -3249,8 +3273,8 @@
     {
       "id": "r7_t",
       "type": "text",
-      "x": 1273.2,
-      "y": 307.25,
+      "x": 942.7,
+      "y": 447.25,
       "width": 33.6,
       "height": 17.5,
       "angle": 0,
@@ -3285,10 +3309,10 @@
     {
       "id": "r8",
       "type": "arrow",
-      "x": 640,
-      "y": 240,
+      "x": 775,
+      "y": 260,
       "width": 0,
-      "height": 100,
+      "height": 140,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -3320,7 +3344,7 @@
         ],
         [
           0,
-          100
+          140
         ]
       ],
       "lastCommittedPoint": null,
@@ -3341,8 +3365,8 @@
     {
       "id": "r8_t",
       "type": "text",
-      "x": 598.0,
-      "y": 299.25,
+      "x": 733.0,
+      "y": 321.25,
       "width": 84.0,
       "height": 17.5,
       "angle": 0,
@@ -3378,9 +3402,9 @@
       "id": "r9",
       "type": "arrow",
       "x": 660,
-      "y": 480,
+      "y": 540,
       "width": 0,
-      "height": 475,
+      "height": 535,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -3412,7 +3436,7 @@
         ],
         [
           0,
-          475
+          535
         ]
       ],
       "lastCommittedPoint": null,
@@ -3434,7 +3458,7 @@
       "id": "r9_t",
       "type": "text",
       "x": 639.0,
-      "y": 716.75,
+      "y": 798.75,
       "width": 42.0,
       "height": 17.5,
       "angle": 0,
@@ -3470,7 +3494,7 @@
       "id": "leg",
       "type": "text",
       "x": 20,
-      "y": 1170,
+      "y": 1290,
       "width": 1663.2,
       "height": 17.5,
       "angle": 0,
@@ -3506,8 +3530,8 @@
       "id": "termnote",
       "type": "text",
       "x": 920,
-      "y": 267,
-      "width": 294.0,
+      "y": 388,
+      "width": 336.0,
       "height": 52.5,
       "angle": 0,
       "strokeColor": "#495057",
@@ -3528,8 +3552,8 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "terminal helpers are functions\n(_terminal.py): clear_term \u00b7\nhide_term_cursor \u00b7 show_term_cursor",
-      "originalText": "terminal helpers are functions\n(_terminal.py): clear_term \u00b7\nhide_term_cursor \u00b7 show_term_cursor",
+      "text": "terminal helpers are functions\n(_terminal.py): clear_term \u00b7 show_menu \u00b7\nhide_term_cursor \u00b7 show_term_cursor",
+      "originalText": "terminal helpers are functions\n(_terminal.py): clear_term \u00b7 show_menu \u00b7\nhide_term_cursor \u00b7 show_term_cursor",
       "fontSize": 14,
       "fontFamily": 5,
       "textAlign": "left",
@@ -3542,7 +3566,7 @@
       "id": "mg_h",
       "type": "rectangle",
       "x": 1330,
-      "y": 900,
+      "y": 1020,
       "width": 350,
       "height": 36,
       "angle": 0,
@@ -3576,9 +3600,9 @@
       "id": "mg_b",
       "type": "rectangle",
       "x": 1330,
-      "y": 936,
+      "y": 1056,
       "width": 350,
-      "height": 204,
+      "height": 184,
       "angle": 0,
       "strokeColor": "#4c6ef5",
       "backgroundColor": "#ffffff",
@@ -3610,7 +3634,7 @@
       "id": "mg_h_t",
       "type": "text",
       "x": 1434.8,
-      "y": 906.75,
+      "y": 1026.75,
       "width": 140.4,
       "height": 22.5,
       "angle": 0,
@@ -3645,9 +3669,9 @@
     {
       "id": "mg_b_t",
       "type": "text",
-      "x": 1370.6,
-      "y": 958.0,
-      "width": 268.8,
+      "x": 1365.8,
+      "y": 1068.0,
+      "width": 278.4,
       "height": 160.0,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -3668,13 +3692,279 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "width, height: int\nentry, exit: tuple[int, int]\ngrid: list[list[Cell]]\nsolution: list[tuple]\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n__init__(): Maze, Logo,\nMazeGenDFS, Braider if not\nperfect, then BFSsolver",
-      "originalText": "width, height: int\nentry, exit: tuple[int, int]\ngrid: list[list[Cell]]\nsolution: list[tuple]\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n__init__(): Maze, Logo,\nMazeGenDFS, Braider if not\nperfect, then BFSsolver",
+      "text": "width, height: int\nentry, exit: tuple[int, int]\ngrid: list[list[Cell]]\nsolution: list[tuple]\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n__init__(): Maze, MazeGenDFS,\nBraider if not perfect,\nthen BFSsolver",
+      "originalText": "width, height: int\nentry, exit: tuple[int, int]\ngrid: list[list[Cell]]\nsolution: list[tuple]\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n__init__(): Maze, MazeGenDFS,\nBraider if not perfect,\nthen BFSsolver",
       "fontSize": 16,
       "fontFamily": 5,
       "textAlign": "center",
       "verticalAlign": "middle",
       "containerId": "mg_b",
+      "lineHeight": 1.25,
+      "autoResize": true
+    },
+    {
+      "id": "berr",
+      "type": "rectangle",
+      "x": 120,
+      "y": 800,
+      "width": 220,
+      "height": 56,
+      "angle": 0,
+      "strokeColor": "#ef4444",
+      "backgroundColor": "#ffc9c9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 134862834,
+      "version": 1,
+      "versionNonce": 147371892,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "berr_t"
+        },
+        {
+          "type": "arrow",
+          "id": "raise3"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "berr_t",
+      "type": "text",
+      "x": 172.4,
+      "y": 808.0,
+      "width": 115.19999999999999,
+      "height": 40.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 107136340,
+      "version": 1,
+      "versionNonce": 1466906454,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "BraiderError\n\u00abException\u00bb",
+      "originalText": "BraiderError\n\u00abException\u00bb",
+      "fontSize": 16,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "berr",
+      "lineHeight": 1.25,
+      "autoResize": true
+    },
+    {
+      "id": "raise3",
+      "type": "arrow",
+      "x": 230,
+      "y": 760,
+      "width": 0,
+      "height": 40,
+      "angle": 0,
+      "strokeColor": "#ef4444",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "dashed",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1529240133,
+      "version": 1,
+      "versionNonce": 2035515462,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "raise3_t"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          40
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "br_b",
+        "focus": 0,
+        "gap": 4
+      },
+      "endBinding": {
+        "elementId": "berr",
+        "focus": 0,
+        "gap": 4
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "raise3_t",
+      "type": "text",
+      "x": 204.8,
+      "y": 771.25,
+      "width": 50.4,
+      "height": 17.5,
+      "angle": 0,
+      "strokeColor": "#ef4444",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1820821327,
+      "version": 1,
+      "versionNonce": 1817088991,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "raises",
+      "originalText": "raises",
+      "fontSize": 14,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "raise3",
+      "lineHeight": 1.25,
+      "autoResize": true
+    },
+    {
+      "id": "raise4",
+      "type": "arrow",
+      "x": 1680,
+      "y": 300,
+      "width": 95,
+      "height": 382,
+      "angle": 0,
+      "strokeColor": "#ef4444",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "dashed",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 724717767,
+      "version": 1,
+      "versionNonce": 1605026154,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "raise4_t"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          30,
+          0
+        ],
+        [
+          30,
+          382
+        ],
+        [
+          -65,
+          382
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "des_b",
+        "focus": 0,
+        "gap": 4
+      },
+      "endBinding": {
+        "elementId": "serr",
+        "focus": 0,
+        "gap": 4
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "raise4_t",
+      "type": "text",
+      "x": 1684.8,
+      "y": 514.75,
+      "width": 50.4,
+      "height": 17.5,
+      "angle": 0,
+      "strokeColor": "#ef4444",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1399545936,
+      "version": 1,
+      "versionNonce": 52227430,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "raises",
+      "originalText": "raises",
+      "fontSize": 14,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "raise4",
       "lineHeight": 1.25,
       "autoResize": true
     }
