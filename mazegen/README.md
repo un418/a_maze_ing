@@ -12,7 +12,7 @@ pip install mazegen-0.1.0-py3-none-any.whl
 from mazegen import MazeGenerator
 
 maze = MazeGenerator(
-    width=20,      # in cells, the "42" logo needs at least 9x8
+    width=20,      # in cells
     height=15,     # in cells
     entry=(0, 0),  # (x, y), (0, 0) is top-left
     exit=(19, 14),
