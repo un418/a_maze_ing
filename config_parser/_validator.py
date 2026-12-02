@@ -43,7 +43,7 @@ class ConfigData(BaseModel):
             ValueError: for entry and exit coordinate violation.
         """
         if self.ENTRY == self.EXIT:
-            raise ValueError("entry and exit coordinades cannot be the same")
+            raise ValueError("entry and exit coordinates cannot be the same")
 
         # Entry check
         x, y = self.ENTRY

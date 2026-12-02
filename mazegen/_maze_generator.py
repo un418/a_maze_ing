@@ -29,8 +29,8 @@ class MazeGenerator:
         """Generate the maze, then solve it.
 
         Args:
-            width: Number of columns, at least 8.
-            height: Number of rows, at least 8.
+            width: Number of columns, at least 1.
+            height: Number of rows, at least 1.
             entry: (x, y) of the entry, inside the maze.
             exit: (x, y) of the exit, inside the maze.
             perfect: True for a single path between any two cells, False
@@ -39,15 +39,17 @@ class MazeGenerator:
                 a random one.
 
         Raises:
+            ValueError: If the width or height is below 1, the entry and
+                exit are the same, or one of them is outside the maze.
             MazeLogoError: If the entry or exit is on a logo cell.
             BraiderError: If the braider could not make at least 2 loops.
             SolverError: If no path leads to the exit.
         """
         # Inputs Guard
-        if width <= 0 or height <= 0:
-            raise ValueError("Width and Height cannot be negative")
+        if width < 1 or height < 1:
+            raise ValueError("Width and Height must be at least 1")
         if entry == exit:
-            raise ValueError("Entry and Exit and cannot be on the same position")
+            raise ValueError("Entry and Exit cannot be on the same position")
         for coords in (entry, exit):
             x, y = coords
             if x >= width or y >= height:
