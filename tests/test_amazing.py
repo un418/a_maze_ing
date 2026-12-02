@@ -169,11 +169,7 @@ def test_small_mazes() -> None:
             # min 3, because a non perfect 2x2 cant exist with at leats 2 loops
             for width in range(3, max_width + 1):
                 for height in range(3, max_height + 1):
-                    valid_coords: list[tuple[int, int]] = valid_coords_gen(
-                        width, height
-                    )
+                    valid_coords: list[tuple[int, int]] = valid_coords_gen(width, height)
                     entry, _exit = random.sample(valid_coords, 2)
-                    maze = MazeGenerator(
-                        width, height, entry, _exit, perfect_bool, seed
-                    )
+                    maze = MazeGenerator(width, height, entry, _exit, perfect_bool, seed)
                     check_maze_output(maze)

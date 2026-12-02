@@ -114,12 +114,8 @@ class AsciiMazeRender:
                 if (cell.x, cell.y) == self.maze.entry:
                     box = f"{_color_themes['green'][0]} ■ {_end_color}"  # Green for entry cell
                 elif (cell.x, cell.y) == self.maze.exit:
-                    box = (
-                        f"{_color_themes['red'][0]} ■ {_end_color}"  # Red for exit cell
-                    )
-                elif (
-                    show_solution and (cell.x, cell.y) in solution
-                ):  # show solution toggle
+                    box = f"{_color_themes['red'][0]} ■ {_end_color}"  # Red for exit cell
+                elif show_solution and (cell.x, cell.y) in solution:  # show solution toggle
                     box = f"{path_color} ■ {_end_color}"
                 top += corner + (horizontal if wall & Dir.N else " ") * width
                 mid += (vertical if wall & Dir.W else " ") + box

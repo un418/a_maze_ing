@@ -28,9 +28,7 @@ def maze_solver(
     """
     # Non perfect step
     if not val_data.PERFECT:
-        solved_path = non_perfect_solver(
-            maze, render, val_data.ANIMATION_SPEED
-        )
+        solved_path = non_perfect_solver(maze, render, val_data.ANIMATION_SPEED)
     else:
         solved_path = perfect_solver(maze, render, val_data.ANIMATION_SPEED)
 
