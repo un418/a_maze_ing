@@ -300,7 +300,6 @@ Each of us owns some parts, but we stay up to date on each other's:
 - [Maze Generation Algorithms - An Exploration](https://professor-l.github.io/mazes/): each algorithm animated, with a short explanation.
 - [Choose a License](https://choosealicense.com/): to pick the license of the reusable module.
 - [Poetry: managing environments](https://python-poetry.org/docs/managing-environments/): to find and activate the project's virtual env.
-- [Obsidian.md](https://obsidian.md/) to take notes while working on this project. You can find them [here](https://github.com/un418/42.common.core/blob/master/_docs/99_Projects/M2/M2_A-Maze_Ing.md).
 
 ### AI Usage
 
