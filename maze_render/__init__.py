@@ -8,4 +8,4 @@ __all__ = [
     "clear_term",
     "hide_term_cursor",
     "show_term_cursor",
-    ]
+]

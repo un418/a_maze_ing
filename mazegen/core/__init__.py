@@ -6,5 +6,5 @@ __all__ = [
     "Dir",
     "OppDir",
     "Step",
-    "CellState"
-    ]
+    "CellState",
+]

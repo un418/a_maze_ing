@@ -20,9 +20,8 @@ def config_parser(config_name: str) -> dict[str, str]:
             if "=" not in line:
                 raise ValueError(f"{line} doesn't follow the 'KEY=VALUE' format")
 
-            key, value = line.split(
-                "=", maxsplit=1
-            )  # Only splits first '='. Value can have a '='
+            # Only splits first '='. Value can have a '='
+            key, value = line.split("=", maxsplit=1)
             key = key.strip()
             value = value.strip()
             if not key or not value:

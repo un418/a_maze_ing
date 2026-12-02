@@ -71,10 +71,7 @@ class BFSsolver:
                     continue
 
                 queue.append((neighbour_x, neighbour_y))
-                came_from[neighbour_x, neighbour_y] = (
-                    curr_cell.x,
-                    curr_cell.y,
-                )
+                came_from[neighbour_x, neighbour_y] = (curr_cell.x, curr_cell.y)
 
         if exit not in seen:  # Exit wasn't found
             raise SolverError
