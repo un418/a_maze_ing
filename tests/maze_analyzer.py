@@ -98,7 +98,8 @@ class Maze:
     whose edges are the open passages between adjacent cells.
     """
 
-    def __init__(self, grid: List[List[int]], entry: Optional[Cell], exit: Optional[Cell]) -> None:
+    def __init__(self, grid: List[List[int]], entry: Optional[Cell],
+                 exit: Optional[Cell]) -> None:
         self.grid = grid
         self.entry = entry
         self.exit = exit
@@ -180,7 +181,8 @@ class Maze:
         other = self.neighbour(cell, side)
         if other not in self:
             return False
-        return not (self.walls(cell) & side) and not (self.walls(other) & side.opposite)
+        return not (self.walls(cell) & side) \
+            and not (self.walls(other) & side.opposite)
 
     def passages(self, cell: Cell) -> Iterator[Cell]:
         """Yield the neighbours *cell* shares an open passage with."""
@@ -356,7 +358,9 @@ def analyze(maze: Maze) -> MazeReport:
         region = maze.largest_region()
         entry = min(region) if region else (0, 0)
         from_footer = False
-    return MazeReport(maze, region, entry, from_footer, maze.incoherent_cells())
+    return MazeReport(
+        maze, region, entry, from_footer, maze.incoherent_cells()
+    )
 
 
 # --------------------------------------------------------------------------- #
@@ -460,7 +464,9 @@ def _xy(cell: Cell) -> str:
 def _exit(report: MazeReport) -> str:
     if report.maze.exit is None:
         return "?"
-    states: Dict[Optional[bool], str] = {True: " (reachable)", False: " (UNREACHABLE)"}
+    states: Dict[Optional[bool], str] = {
+        True: " (reachable)", False: " (UNREACHABLE)",
+    }
     state = states.get(report.exit_reachable, "")
     return f"{_xy(report.maze.exit)}{state}"
 
