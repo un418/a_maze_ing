@@ -6,8 +6,6 @@ Functions:
     show_term_cursor: Show the terminal cursor again.
 """
 
-from mazegen.generator._cell import Cell
-
 
 def clear_term() -> None:
     """Clear the terminal."""

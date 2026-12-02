@@ -7,7 +7,9 @@ from ._maze import Maze
 
 
 class BraiderError(Exception):
-    def __init__(self, message="Couldn't generate a valid non-perfect maze!"):
+    def __init__(
+        self, message: str = "Couldn't generate a valid non-perfect maze!"
+    ) -> None:
         self.message = message
 
     def __str__(self) -> str:
@@ -96,6 +98,8 @@ class Braider:
         Returns:
             True if the opening was kept, or False if it was rejected.
         """
+        if side.name is None:
+            return False
         offset_x, offset_y = Step[side.name].value
         neighbor_y = curr_cell.y + offset_y
         neighbor_x = curr_cell.x + offset_x

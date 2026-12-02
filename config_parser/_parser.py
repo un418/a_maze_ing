@@ -48,4 +48,5 @@ def config_validator(filepath: str) -> ConfigData:
     """
 
     config_data: dict[str, str] = config_parser(filepath)
-    return ConfigData(**config_data)
+    # the same as unpacking the dict but mypy friendly
+    return ConfigData.model_validate(config_data)
