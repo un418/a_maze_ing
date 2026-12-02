@@ -283,9 +283,6 @@ Each of us owns some parts, but we stay up to date on each other's:
 - **GitHub Projects**: a kanban board to follow our tasks.
 - **Slack**: to share news and stay in touch day to day.
 - **Issues and pull requests**: one issue per task, one branch per issue, and every PR is reviewed by the other teammate before it's merged into `master`.
-- **GitHub Actions**: flake8, mypy and the tests run on every PR.
-- **Pytest** and the subject's **analysis script**: to check the generated mazes.
-- **Obsidian** for our notes, and **Excalidraw** for the [code diagrams](docs/diagram/).
 
 ## Bonus
 
