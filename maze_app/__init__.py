@@ -1,5 +1,7 @@
-# Re-exports everything a_maze_ing.py needs, including names from
-# other packages, so the main program only imports from maze_app.
+"""Re-exports everything a_maze_ing.py needs, including names from
+other packages, so the main program only imports from maze_app.
+"""
+
 from pydantic import ValidationError
 
 from config_parser import ConfigData

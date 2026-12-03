@@ -1,12 +1,21 @@
+"""Parse a 'KEY=VALUE' config file and validate it."""
+
 from ._validator import ConfigData
 
 
 def config_parser(config_name: str) -> dict[str, str]:
     """
-    Builds a dictionary from the 'config.txt'
+    Builds a dictionary from the config file
+
+    Args:
+        config_name: Path to the config file.
+
+    Returns:
+        The keys and their values, as stripped strings.
 
     Raises:
-        ValueError: key/value unpacking fails.
+        ValueError: If a line has no '=', an empty key or value, or a
+            duplicate key.
         OSError: If the configuration file cannot be opened or read.
     """
     config_data: dict[str, str] = {}
@@ -40,9 +49,15 @@ def config_validator(filepath: str) -> ConfigData:
     Handles the config import and validation.
     Returns object with validated data.
 
+    Args:
+        filepath: Path to the config file.
+
+    Returns:
+        The validated config data.
+
     Raises:
         ValidationError: If the parsed data violates 'ConfigData' constraints.
-        ValueError: key/value unpacking fails or there's no 'config.txt'
+        ValueError: If the file has a malformed or duplicate entry.
         OSError: If the configuration file cannot be opened or read.
     """
 

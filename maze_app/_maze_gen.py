@@ -1,3 +1,5 @@
+"""Generate a maze and animate its generation."""
+
 from time import sleep
 from typing import Generator
 

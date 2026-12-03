@@ -1,15 +1,28 @@
+"""Pydantic model of the config data."""
+
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 
 class ConfigData(BaseModel):
     """
-    Pydantic BaseModel that validates config data. No Defalts for mandatories.
-    The project says that all of these values (except 'seed') are mandatory.
+    Pydantic BaseModel that validates config data. No defaults for mandatories.
+    The project says that all of these values (except 'SEED' and
+    'ANIMATION_SPEED') are mandatory.
     They cannot have default values and pydantic should raise an exception
+
+    Attributes:
+        WIDTH: Number of columns, at least 1.
+        HEIGHT: Number of rows, at least 1.
+        ENTRY: (x, y) of the entry, inside the maze.
+        EXIT: (x, y) of the exit, inside the maze and not on the entry.
+        OUTPUT_FILE: Path of the output file, 1 to 50 characters.
+        PERFECT: True for a perfect maze.
+        SEED: Optional, None gives a random maze.
+        ANIMATION_SPEED: Optional, 1 by default. Higher is faster, 0 skips
+            the pauses.
 
     Raises:
         ValidationError: If the parsed data violates constraints.
-        ValueError: for entry and exit coordinate violation.
     """
 
     WIDTH: int = Field(ge=1)
@@ -28,8 +41,14 @@ class ConfigData(BaseModel):
         Converting 'ENTRY' and 'EXIT' to tuple[int, int].
         Before BaseModel check.
 
+        Args:
+            coords: Raw "x,y" string from the config file.
+
+        Returns:
+            The (x, y) coordinates as integers.
+
         Raises:
-            ValueError: if 'ENTRY' or 'EXIT' hold > 2 coordinates
+            ValueError: if 'ENTRY' or 'EXIT' isn't exactly two integers
         """
         x, y = coords.split(",")
         return (int(x), int(y))
@@ -38,6 +57,9 @@ class ConfigData(BaseModel):
     def validation(self) -> "ConfigData":
         """
         Custom validation for entry and exit coordinates.
+
+        Returns:
+            The validated model, unchanged.
 
         Raises:
             ValueError: for entry and exit coordinate violation.
