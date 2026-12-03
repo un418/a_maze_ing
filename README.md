@@ -36,6 +36,7 @@ The goal of this project is to build a **maze generator** in Python.
 The program reads a config file, generates a random maze (reproducible with a seed), writes it to a file in hexadecimal and displays it in the terminal.
 
 Two kinds of maze, picked with the `PERFECT` key:
+
 - **Perfect** (`PERFECT=True`): exactly one path between the entry and the exit, no loop at all.
 - **Pac-Man board** (`PERFECT=False`, the default config): every corridor is reachable, the four corners and the centre are open, with at least two loops and no dead-end.
 
@@ -142,7 +143,7 @@ ANIMATION_SPEED=1
 
 ### Algorithm
 
-**Randomized depth-first search**, also called the *recursive backtracker*. It's written with an explicit stack instead of recursion.
+**Randomized depth-first search**, also called the _recursive backtracker_. It's written with an explicit stack instead of recursion.
 
 1. Start from a cell and mark it as visited.
 2. Pick a random unvisited neighbour, open the wall between the two cells and move there.
@@ -166,6 +167,7 @@ With `PERFECT=False`, the perfect maze from the DFS is then **braided**: extra w
 4. If 2 loops still can't be made, stop with an error.
 
 An opening is refused if it would:
+
 - **break the border**: the outer walls stay closed;
 - **touch the logo**: its cells stay fully closed;
 - **make a 3×3 open area**: after each opening, the braider scans the maze for a 3×3 square with all its inner walls open, and closes the wall back if it finds one.
@@ -176,7 +178,7 @@ An opening is refused if it would:
 
 ### Algorithm
 
-**Dead-end filling**. Instead of looking for the path, the solver removes everything that is *not* the path.
+**Dead-end filling**. Instead of looking for the path, the solver removes everything that is _not_ the path.
 
 1. Find every dead end: a cell with only one opening left (3 walls closed), except the entry and the exit.
 2. Wall it up: close its last opening, on both sides. Its neighbour may now become a dead end too.
@@ -275,7 +277,10 @@ Each of us owns some parts, but we stay up to date on each other's:
 ### What worked well and what could be improved
 
 - **Worked well**: splitting the work by parts, reviewing every PR, and aligning our development workflows via the Makefile.
-- **To improve**: ...
+- **To improve**
+  - **`BFSsolver`.** Both `solver()` and `_is_valid_cell()` check the neighbour's bounds. Keep the check in `solver()` before it indexes the grid, and let `_is_valid_cell()` handle the logo check.
+  - **`Braider`.** `gen_braiding()` and `_add_extra_loops()` both scan the grid and try opening walls. Extract that scan into a helper called twice from `gen_braiding()`. The first pass targets dead ends across the grid. The second runs if fewer than two loops were added, can try any non-logo cell, and stops when the maze has two loops.
+  - **`MazeGenerator`.** Have `gen_solve_export()` in `a_maze_ing.py` use `mazegen.MazeGenerator` for generation and solving. Make `AsciiMazeRender` opt-in  in the package so it can also be used for the project and library users can run it without terminal output. This would consolidate the workflow.
 - **Next time**: ...
 
 ### Tools
@@ -301,6 +306,7 @@ Each of us owns some parts, but we stay up to date on each other's:
 ### AI Usage
 
 Claude (Anthropic) was used during this project for:
+
 - **Clarifying concepts**: graphs and spanning trees, maze algorithms, bitmasks, packaging.
 - **Project management**: tidying the GitHub Projects board (formatting the issues, filling in labels, assignees and status). Only the tedious part: it never suggested solutions or design approaches, which stay ours.
 - **Docstrings**: drafting the Google-style docstrings.
