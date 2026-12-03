@@ -11,6 +11,7 @@ def maze_solver(
     val_data: ConfigData,
     maze: Maze,
     render: AsciiMazeRender,
+    anim: bool,
 ) -> list[tuple[int, int]]:
     """
     Select a solver and run it on the maze.
@@ -28,15 +29,18 @@ def maze_solver(
     """
     # Non perfect step
     if not val_data.PERFECT:
-        solved_path = non_perfect_solver(maze, render, val_data.ANIMATION_SPEED)
+        solved_path = non_perfect_solver(maze, render, val_data.ANIMATION_SPEED, anim)
     else:
-        solved_path = perfect_solver(maze, render, val_data.ANIMATION_SPEED)
+        solved_path = perfect_solver(maze, render, val_data.ANIMATION_SPEED, anim)
 
     return solved_path
 
 
 def non_perfect_solver(
-    maze: Maze, render: AsciiMazeRender, anim_speed: float
+    maze: Maze,
+    render: AsciiMazeRender,
+    anim_speed: float,
+    anim: bool,
 ) -> list[tuple[int, int]]:
     """
     Find the shortest path with BFS and animate the resulting route.
@@ -61,15 +65,19 @@ def non_perfect_solver(
     solved_path = solver.solver()
     for x, y in solved_path:
         solver.maze.grid[y][x].state = CellState.SOLVER_VISITED
-        render.flush(render.frame(mode="default"))
-        if anim_speed > 0:
-            sleep(1 / (60 * anim_speed))
+        if anim:
+            render.flush(render.frame(mode="default"))
+            if anim_speed > 0:
+                sleep(1 / (60 * anim_speed))
 
     return solved_path
 
 
 def perfect_solver(
-    maze: Maze, render: AsciiMazeRender, anim_speed: float
+    maze: Maze,
+    render: AsciiMazeRender,
+    anim_speed: float,
+    anim: bool,
 ) -> list[tuple[int, int]]:
     """
     Animate dead-end filling and record the remaining route.
@@ -88,16 +96,18 @@ def perfect_solver(
     """
     # Solving Perfect
     solver = DeadEndSolver(maze)
-    render.attach(solver.maze)
+    if anim:
+        render.attach(solver.maze)
 
     solver_iter = solver.fill_dead_end()
     try:
         while solver_iter:
             next(solver_iter)
-            frame = render.frame(mode="default")
-            render.flush(frame)
-            if anim_speed > 0:
-                sleep(1 / (750 * anim_speed))
+            if anim:
+                frame = render.frame(mode="default")
+                render.flush(frame)
+                if anim_speed > 0:
+                    sleep(1 / (750 * anim_speed))
     except StopIteration:
         pass
 
