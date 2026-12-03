@@ -118,3 +118,7 @@ if __name__ == "__main__":
 
     except (KeyboardInterrupt, EOFError):
         print("\n Program interrupted by user...")
+    # Keep generic exception catching with meaningful output for the user
+    except Exception as e:
+        print(f"Unmanaged Exception: {e.__class__.__name__}: {e}")
+        sys.exit(42)
