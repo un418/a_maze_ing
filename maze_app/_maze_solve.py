@@ -1,4 +1,4 @@
-"""Solve a maze and animate the solver."""
+"""Solve a maze, with an optional animation of the solver."""
 
 from time import sleep
 

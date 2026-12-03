@@ -1,7 +1,7 @@
 """Depth-first search maze generation.
 
 Classes:
-    MazeGenDFS: Randomized depth-first search (iterative backtracker).
+    MazeGenDFS: Randomized depth-first search (recursive backtracker).
 """
 
 from collections import deque

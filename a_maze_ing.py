@@ -6,7 +6,7 @@ Usage:
 
 The configuration selects perfect or non-perfect mode and specifies
 the output file for the maze and its solution.
-An interactive menu then allows to regenerate the maze, show or hide the
+An interactive menu then lets you regenerate the maze, show or hide the
 path, change the wall color, or quit.
 """
 
