@@ -83,37 +83,42 @@ if __name__ == "__main__":
             sys.exit(42)
         maze, render, status_lines, solution = gen_solve_export(val_data)
         # Menu after full maze workflow
-        try:
-            show_solution = False
-            while True:
-                clear_term()
-                # Perfect: keep the solved maze. Non-perfect: show the original
-                if not val_data.PERFECT:
-                    render.attach(maze)
-                render.flush(render.frame(show_solution, solution))
-                # Printed again, the clear above erases them
-                for status in status_lines:
-                    print(status)
-                choice = show_menu()
-                if choice == "1":
-                    new_val_data = val_data.model_copy(update={"SEED": None})
-                    maze, render, status_lines, solution = gen_solve_export(
-                        new_val_data
-                    )
-                if choice == "2":
-                    show_solution = not show_solution
-                    if show_solution:
-                        anim = True
+        show_solution = False
+        while True:
+            clear_term()
+            # Perfect: keep the solved maze. Non-perfect: show the original
+            if not val_data.PERFECT:
+                render.attach(maze)
+            render.flush(render.frame(show_solution, solution))
+            # Printed again, the clear above erases them
+            for status in status_lines:
+                print(status)
+            choice = show_menu()
+            if choice == "1":
+                new_val_data = val_data.model_copy(update={"SEED": None})
+                maze, render, status_lines, solution = gen_solve_export(
+                    new_val_data
+                )
+            if choice == "2":
+                show_solution = not show_solution
+                if show_solution:
+                    anim = True
+                    try:
                         maze_solver(val_data, maze, render, anim)
-                    else:
-                        # switch back to generated maze
-                        render.attach(maze)
-                if choice == "3":
-                    render.advance_color_theme()
-                if choice == "4":
-                    break
-        except Exception as e:
-            print(e)
+                    except SolverError as e:
+                        print(f"Maze Solving Error: {e}", file=sys.stderr)
+                        sys.exit(42)
+                else:
+                    # switch back to generated maze
+                    render.attach(maze)
+            if choice == "3":
+                render.advance_color_theme()
+            if choice == "4":
+                break
 
     except (KeyboardInterrupt, EOFError):
         print("\n Program interrupted by user...")
+    # Keep generic exception catching with meaningful output for the user
+    except Exception as e:
+        print(f"Unmanaged Exception: {e.__class__.__name__}: {e}")
+        sys.exit(42)
