@@ -10,7 +10,7 @@ PACKAGE     := mazegen
 OUTPUT      = $(strip $(shell sed -n 's/^[[:space:]]*OUTPUT_FILE[[:space:]]*=//p' $(CONFIG)))
 
 install:
-	poetry install
+	poetry install --no-root
 
 run: install
 	$(PYTHON) $(MAIN) $(CONFIG)
