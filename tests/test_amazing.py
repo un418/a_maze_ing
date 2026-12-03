@@ -1,3 +1,5 @@
+"""Tests of the app and of the MazeGenerator class."""
+
 import random
 import subprocess
 import sys
@@ -140,6 +142,7 @@ class TestDefaultConfig(MazeChecks):
 
 
 def valid_coords_gen(max_width: int, max_height: int) -> list[tuple[int, int]]:
+    """List every (x, y) of a max_width x max_height maze."""
 
     valid_coords: list[tuple[int, int]] = []
     for width in range(max_width):
@@ -149,6 +152,7 @@ def valid_coords_gen(max_width: int, max_height: int) -> list[tuple[int, int]]:
 
 
 def check_maze_output(maze: MazeGenerator) -> None:
+    """Check the solution endpoints and that the maze has no logo."""
 
     assert maze.solution
     assert maze.solution[0] == maze.entry
@@ -160,6 +164,7 @@ def check_maze_output(maze: MazeGenerator) -> None:
 
 
 def test_small_mazes() -> None:
+    """Build perfect and non-perfect mazes too small for the logo."""
 
     max_width: int = 7  # max size for a maze with no logo
     max_height: int = 7
