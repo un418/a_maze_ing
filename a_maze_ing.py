@@ -101,9 +101,13 @@ if __name__ == "__main__":
                         new_val_data
                     )
                 if choice == "2":
-                    anim = True
-                    maze_solver(val_data, maze, render, anim)
                     show_solution = not show_solution
+                    if show_solution:
+                        anim = True
+                        maze_solver(val_data, maze, render, anim)
+                    else:
+                        # switch back to generated maze
+                        render.attach(maze)
                 if choice == "3":
                     render.advance_color_theme()
                 if choice == "4":
