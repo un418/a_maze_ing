@@ -5,7 +5,7 @@ Generate a maze with a "42" logo in the middle, and get a path through it.
 ## Usage
 
 ```bash
-pip install mazegen-0.1.0-py3-none-any.whl
+pip install mazegen-1.0.0-py3-none-any.whl
 ```
 
 ```python
