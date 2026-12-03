@@ -44,7 +44,8 @@ def gen_solve_export(
             sys.exit(42)
         # Solving the maze
         try:
-            solution = maze_solver(val_data, maze, render)
+            anim = False
+            solution = maze_solver(val_data, maze, render, anim)
         except SolverError as e:
             print(f"Maze Solving Error: {e}", file=sys.stderr)
             sys.exit(42)
@@ -101,6 +102,12 @@ if __name__ == "__main__":
                     )
                 if choice == "2":
                     show_solution = not show_solution
+                    if show_solution:
+                        anim = True
+                        maze_solver(val_data, maze, render, anim)
+                    else:
+                        # switch back to generated maze
+                        render.attach(maze)
                 if choice == "3":
                     render.advance_color_theme()
                 if choice == "4":
