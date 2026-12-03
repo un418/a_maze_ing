@@ -1,3 +1,5 @@
+"""Load the config file given on the command line."""
+
 from config_parser import ConfigData, config_validator
 
 

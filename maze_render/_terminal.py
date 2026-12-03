@@ -1,9 +1,10 @@
-"""Terminal screen and cursor control, shared by the terminal renderers.
+"""Terminal screen, cursor and menu control, shared by the terminal renderers.
 
 Functions:
     clear_term: Clear the terminal.
     hide_term_cursor: Hide the terminal cursor.
     show_term_cursor: Show the terminal cursor again.
+    show_menu: Show the app menu and read a choice.
 """
 
 
@@ -26,7 +27,11 @@ def show_term_cursor() -> None:
 
 
 def show_menu() -> str:
-    """Show app menu"""
+    """Show app menu
+
+    Returns:
+        The typed choice without surrounding spaces, not validated.
+    """
 
     print("=== A-MAZE-ING ===")
     print("1. Regenerate maze")

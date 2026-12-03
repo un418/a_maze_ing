@@ -89,6 +89,9 @@ class AsciiMazeRender:
         """Render the maze as boxes.
 
         Args:
+            show_solution: True to mark the cells of `solution`.
+            solution: (x, y) coordinates of the path to show.
+            color_theme: Unused, colors follow `advance_color_theme`.
             mode: How a cell body is rendered (see `_BOX_RENDERERS`).
             cursor: Cell to highlight, e.g. the generator's current cell.
 

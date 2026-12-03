@@ -1,3 +1,5 @@
+"""Solve a maze, with an optional animation of the solver."""
+
 from time import sleep
 
 from config_parser import ConfigData
@@ -20,12 +22,13 @@ def maze_solver(
         val_data: Validated settings that select the solver.
         maze: Generated maze to solve.
         render: Terminal renderer used during solving.
+        anim: True to draw the solver step by step.
 
     Returns:
-        A list of (x, y) coordinates from entry to exit, inclusive,
+        A list of (x, y) coordinates from entry to exit, inclusive.
 
     Raises:
-        SolverError: If BFS cannot reach the exit.
+        SolverError: If the selected solver fails.
     """
     # Non perfect step
     if not val_data.PERFECT:
@@ -43,13 +46,14 @@ def non_perfect_solver(
     anim: bool,
 ) -> list[tuple[int, int]]:
     """
-    Find the shortest path with BFS and animate the resulting route.
+    Find the shortest path with BFS, optionally animating the route.
 
     Args:
         maze: Generated maze, which may contain loops.
         render: Terminal renderer used to draw the path.
         anim_speed: Speeds up the animation (higher is faster), 0 skips
             the pause.
+        anim: True to draw the path step by step.
 
     Returns:
         The shortest path as (x, y) coordinates, including both endpoints.
@@ -80,19 +84,25 @@ def perfect_solver(
     anim: bool,
 ) -> list[tuple[int, int]]:
     """
-    Animate dead-end filling and record the remaining route.
+    Fill the dead ends, optionally animated, and record the remaining route.
 
     Dead-end filling runs on the solver's copy of the maze. Once filling
     finishes, walk the remaining corridor to record the solution.
 
     Args:
         maze: Generated perfect maze to solve.
-        render: Terminal renderer to attach to the solver's working copy.
+        render: Terminal renderer, attached to the solver's working copy
+            when `anim` is True.
         anim_speed: Speeds up the animation (higher is faster), 0 skips
             the pause.
+        anim: True to draw the filling step by step.
 
     Returns:
         The path as (x, y) coordinates, including both endpoints.
+
+    Raises:
+        SolverError: If a dead end has no opening, or the walk finds several
+            open directions.
     """
     # Solving Perfect
     solver = DeadEndSolver(maze)

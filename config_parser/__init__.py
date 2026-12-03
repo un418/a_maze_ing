@@ -1,3 +1,5 @@
+"""Read and validate the maze config file."""
+
 from pydantic import ValidationError
 
 from ._parser import config_validator

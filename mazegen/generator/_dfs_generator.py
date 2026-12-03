@@ -40,7 +40,8 @@ class MazeGenDFS:
         """Carve the maze lazily, one step per iteration.
 
         Yields:
-            The cell the DFS is currently on, after each move or backtrack.
+            The start cell first, then the cell the DFS is currently on,
+            after each move or backtrack.
 
         Returns:
             Number of operations (moves + backtracks), as

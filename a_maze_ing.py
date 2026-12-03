@@ -6,6 +6,8 @@ Usage:
 
 The configuration selects perfect or non-perfect mode and specifies
 the output file for the maze and its solution.
+An interactive menu then lets you regenerate the maze, show or hide the
+path, change the wall color, or quit.
 """
 
 import sys
@@ -33,6 +35,18 @@ from maze_render._ascii_render import AsciiMazeRender
 def gen_solve_export(
     val_data: ConfigData,
 ) -> tuple[Maze, AsciiMazeRender, list[str], list[tuple[int, int]]]:
+    """Generate and solve a maze, then write the output file.
+
+    Args:
+        val_data: Validated settings of the maze.
+
+    Returns:
+        The maze, its renderer, the status messages and the solution as
+        (x, y) coordinates.
+
+    Raises:
+        SystemExit: With code 42 if generation, solving or export fails.
+    """
     # Cursor hidden during animations
     hide_term_cursor()
     try:
