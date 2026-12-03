@@ -123,6 +123,9 @@ class DeadEndSolver:
 
         Yields:
             Each cell reached along the path.
+
+        Raises:
+            SolverError: If `walk` finds more than one open direction.
         """
         x, y = self.start
         while True:
@@ -145,7 +148,8 @@ class DeadEndSolver:
             y: Row of the current cell.
 
         Returns:
-            Name of the only open, unvisited direction.
+            Name of the only open, unvisited direction, or "" if there is
+            none.
 
         Raises:
             SolverError: If more than one direction is open.

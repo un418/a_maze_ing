@@ -7,12 +7,20 @@ from ._maze import Maze
 
 
 class BraiderError(Exception):
+    """Raised if the braider cannot create at least two loops."""
+
     def __init__(
         self, message: str = "Couldn't generate a valid non-perfect maze!"
     ) -> None:
+        """Create the error.
+
+        Args:
+            message: Error description.
+        """
         self.message = message
 
     def __str__(self) -> str:
+        """Return the error description."""
         return self.message
 
 
