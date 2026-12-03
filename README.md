@@ -280,6 +280,7 @@ Each of us owns some parts, but we stay up to date on each other's:
 - **To improve**
   - **`BFSsolver`.** Both `solver()` and `_is_valid_cell()` check the neighbour's bounds. Keep the check in `solver()` before it indexes the grid, and let `_is_valid_cell()` handle the logo check.
   - **`Braider`.** `gen_braiding()` and `_add_extra_loops()` both scan the grid and try opening walls. Extract that scan into a helper called twice from `gen_braiding()`. The first pass targets dead ends across the grid. The second runs if fewer than two loops were added, can try any non-logo cell, and stops when the maze has two loops.
+  - `Braider`. `_3x3_scan()` scans the full maze for 3x3 openings. It could be optimized to only verify the imediate surroundings of the new proposed opening.
   - **`MazeGenerator`.** Have `gen_solve_export()` in `a_maze_ing.py` use `mazegen.MazeGenerator` for generation and solving. Make `AsciiMazeRender` opt-in  in the package so it can also be used for the project and library users can run it without terminal output. This would consolidate the workflow.
 - **Next time**: ...
 
