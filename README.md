@@ -272,7 +272,10 @@ Each of us owns some parts, but we stay up to date on each other's:
 ### Planning
 
 - **Planned**: first a perfect maze prototype (DFS, logo, solver, render), then the application around it (config file, output file, seed), then the non-perfect mode, the menu and the package.
-- **How it went**: ...
+- **How it went**:
+  - **Shared start.** Setting up the project together would have helped us agree on its architecture. Instead, the existing structure made apinho-a's onboarding harder rather than easier.
+  - **Scope.** The project was more ambitious at the beginning, but time constraints led us to simplify it.
+  - **Outcome.** Even so, we worked well together and delivered a working project with all the requirements and some bonus features.
 
 ### What worked well and what could be improved
 
